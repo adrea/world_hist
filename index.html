@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同一条时间轴 · 世界史对照系列 | 目录</title>
+<style>
+  :root {
+    --ink: #2b2320;
+    --paper: #f7f3ec;
+    --card: #fffdf8;
+    --zh: #a03a2a;       /* 朱砂红 · 中国侧 */
+    --zh-light: #f3e2dd;
+    --world: #2a6f8e;    /* 青蓝 · 世界侧 */
+    --world-light: #ddeaf0;
+    --line: #d8cfc0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    padding: 48px 20px 80px;
+  }
+  .container { max-width: 860px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 56px; }
+  header .kicker {
+    letter-spacing: 0.5em;
+    font-size: 14px;
+    color: #8a7f70;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  header h1 .zh { color: var(--zh); }
+  header h1 .world { color: var(--world); }
+  header .divider {
+    width: 72px; height: 3px; margin: 20px auto;
+    background: linear-gradient(to right, var(--zh), var(--world));
+  }
+  header .sub { color: #6f665a; font-size: 15px; }
+  header .sub em { font-style: normal; color: var(--zh); }
+  header .sub .sep { margin: 0 8px; color: #b8ac9c; }
+
+  .toc { display: flex; flex-direction: column; gap: 18px; }
+
+  .item {
+    display: flex;
+    align-items: stretch;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(43, 35, 32, 0.12);
+  }
+  .num {
+    flex: 0 0 64px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 700;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.2em;
+    color: #fff;
+  }
+  .item.z  .num { background: var(--zh); }
+  .item.w  .num { background: var(--world); }
+  .item.zw .num { background: linear-gradient(to bottom, var(--zh), var(--world)); }
+
+  .body { flex: 1; padding: 18px 24px; }
+  .body .era {
+    font-size: 20px; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .body .range {
+    font-size: 13px; color: #8a7f70; margin-left: 10px;
+    font-family: "Courier New", monospace;
+  }
+  .body .desc { font-size: 14px; color: #5d554a; margin-top: 6px; }
+
+  .tags { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .tag {
+    font-size: 12px; padding: 2px 10px; border-radius: 999px;
+  }
+  .tag.zh { background: var(--zh-light); color: var(--zh); }
+  .tag.world { background: var(--world-light); color: var(--world); }
+
+  .arrow { flex: 0 0 48px; display: flex; align-items: center; justify-content: center; color: #b8ac9c; font-size: 18px; }
+  .item:hover .arrow { color: var(--zh); }
+
+  footer {
+    margin-top: 64px; text-align: center;
+    font-size: 13px; color: #8a7f70;
+  }
+  footer a { color: var(--world); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .note { margin-top: 8px; font-size: 12px; color: #a89c8a; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="kicker">同一条时间轴</div>
+    <h1><span class="zh">中国</span> 与 <span class="world">世界</span> · 七辑对照</h1>
+    <div class="divider"></div>
+    <p class="sub">前770 — 1912<span class="sep">·</span>同一颗星球上的两条轨道</p>
+  </header>
+
+  <nav class="toc">
+
+    <a class="item z" href="03-春秋世界时间轴.html">
+      <div class="num">壹</div>
+      <div class="body">
+        <div class="era">春秋 <span class="range">前770 — 前476</span></div>
+        <div class="desc">礼制秩序的黄昏：诸侯并起，轴心时代初启，波斯与希腊的黎明同时降临。</div>
+        <div class="tags"><span class="tag zh">东周列国</span><span class="tag world">希腊城邦 · 波斯</span></div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="item z" href="01-战国世界时间轴.html">
+      <div class="num">贰</div>
+      <div class="body">
+        <div class="era">战国 <span class="range">前475 — 前221</span></div>
+        <div class="desc">官僚集权的升起：变法与兼并，亚历山大东征与孔雀王朝的同一片天空。</div>
+        <div class="tags"><span class="tag zh">七雄变法</span><span class="tag world">亚历山大 · 罗马共和国</span></div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="item zw" href="02-秦汉罗马时间轴.html">
+      <div class="num">叁</div>
+      <div class="body">
+        <div class="era">秦汉与罗马 <span class="range">前221 — 220</span></div>
+        <div class="desc">两大帝国的并立：郡县与行省、长城与军团，横贯欧亚的帝国时代。</div>
+        <div class="tags"><span class="tag zh">秦汉帝国</span><span class="tag world">罗马帝国</span></div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="item zw" href="05-三国两晋罗马衰亡时间轴.html">
+      <div class="num">肆</div>
+      <div class="body">
+        <div class="era">三国两晋与罗马衰亡 <span class="range">220 — 589</span></div>
+        <div class="desc">黄昏的两种写法：一边是分久必合的缝合，一边是帝国碎片化的长夜。</div>
+        <div class="tags"><span class="tag zh">三分归晋 · 衣冠南渡</span><span class="tag world">蛮族迁徙 · 西罗马覆灭</span></div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="item zw" href="06-隋唐阿拉伯拜占庭时间轴.html">
+      <div class="num">伍</div>
+      <div class="body">
+        <div class="era">隋唐与阿拉伯、拜占庭 <span class="range">589 — 755</span></div>
+        <div class="desc">黎明的三大文明：盛唐气象、哈里发的扩张、新罗马的坚守。</div>
+        <div class="tags"><span class="tag zh">隋唐盛世</span><span class="tag world">阿拉伯 · 拜占庭</span></div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="item zw" href="08-分裂与融汇时间轴.html">
+      <div class="num">陆</div>
+      <div class="body">
+        <div class="era">分裂与融汇 <span class="range">756 — 1099</span></div>
+        <div class="desc">分裂中的暗线：安史之乱后的技术东传，十字军东征前夜的两个世界。</div>
+        <div class="tags"><span class="tag zh">五代两宋</span><span class="tag world">十字军 · 罗斯 · 塞尔柱</span></div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <a class="item z" href="07-明清世界时间轴.html">
+      <div class="num">柒</div>
+      <div class="body">
+        <div class="era">明清与世界的换轨 <span class="range">1368 — 1912</span></div>
+        <div class="desc">轨道的分岔：郑和的宝船与达伽马的帆影，直至两条轨道的最后一次合流。</div>
+        <div class="tags"><span class="tag zh">明清 · 海禁 · 变局</span><span class="tag world">大航海 · 启蒙 · 工业</span></div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+  </nav>
+
+  <footer>
+    <p><a href="10-世界史对照系列_史实与文案评估.md">世界史对照系列 · 史实与文案评估报告</a></p>
+    <p class="note">年代均依通行说法，存异说者在各辑页脚注明。</p>
+  </footer>
+
+</div>
+</body>
+</html>
