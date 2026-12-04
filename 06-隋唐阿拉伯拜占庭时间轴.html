@@ -245,6 +245,59 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
   .tbl{font-size:12.5px}
   .tbl td,.tbl th{padding:10px 10px}
 }
+
+/* ============ 彩蛋与人间烟火（方案1+2） ============ */
+.fun-extras{padding-top:64px}
+.fun-head{text-align:center;margin-bottom:26px}
+.fun-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.fun-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.fun-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.sync-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:38px}
+.sync-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-top:2px solid var(--gold-dim);
+  border-radius:14px;padding:20px 20px 18px;transition:.25s;
+}
+.sync-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.38)}
+.sync-yr{
+  display:inline-block;font-family:var(--serif);font-size:12.5px;font-weight:700;
+  color:#241c0e;background:linear-gradient(180deg,#d8bc7d,#b3924f);
+  padding:2px 10px;border-radius:4px;letter-spacing:.08em;margin-bottom:10px;
+}
+.sync-card h4{font-family:var(--serif);font-size:16.5px;color:#f0e6cf;line-height:1.45;margin-bottom:8px;letter-spacing:.03em}
+.sync-card p{font-size:13.5px;color:var(--ink-dim);line-height:1.78}
+.life-wrap{
+  background:linear-gradient(160deg,rgba(201,169,98,.07),rgba(20,16,11,.55) 60%);
+  border:1px solid var(--gold-dim);border-radius:18px;padding:28px 30px 24px;
+}
+.life-title{text-align:center;margin-bottom:20px}
+.life-title .tag{font-size:11.5px;letter-spacing:.35em;color:var(--gold-dim)}
+.life-title h4{font-family:var(--serif);font-size:23px;color:var(--gold);margin-top:6px;letter-spacing:.08em}
+.life-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.life-card{
+  background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+}
+.life-card.cn{border-left:3px solid var(--cn)}
+.life-card.wx{border-right:3px solid var(--wx)}
+.life-side{font-size:11.5px;letter-spacing:.26em;font-weight:700;margin-bottom:6px}
+.life-card.cn .life-side{color:var(--cn)}
+.life-card.wx .life-side{color:var(--wx)}
+.life-role{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:12px}
+.life-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.life-list li{font-size:13.5px;color:var(--ink-dim);line-height:1.75}
+.life-list li b{
+  display:inline-block;font-size:11.5px;color:var(--gold);
+  border:1px solid rgba(201,169,98,.4);border-radius:4px;padding:0 6px;margin-right:7px;font-weight:600;
+}
+.life-vs{
+  margin-top:18px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.life-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .sync-grid,.life-grid{grid-template-columns:1fr}
+  .life-wrap{padding:20px 18px}
+}
 </style>
 </head>
 <body data-page-node-id="XOSgHrJK5pHmG3ZX4ob7oL">
@@ -276,6 +329,7 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
     <a data-page-node-id="TIBoxmJHWMxnolFeOS0MEU" href="#ch3"><!--pnid:q5Wk2QmII56Wtu3FU12qTp-->叁 · 盛世与裂谷</a>
     <a data-page-node-id="3k3J6I3JtUKQJXfuwjhd3T" href="#ch4"><!--pnid:wT7MDNnq2YMNlGD82x6JAK-->肆 · 黎明前的震颤</a>
     <a data-page-node-id="TDlU0o7BwrXihUbpEhINel" href="#axial"><!--pnid:CWvsvaNAt0GJG1T73UhxdR-->盛世的云端</a>
+    <a href="#fun-extras">彩蛋与人间</a>
     <a data-page-node-id="qa5yaiTz4c6h0ajy4kMrZW" href="#summary"><!--pnid:XcXOyY6XMx38MLGz9cvpjA-->总对照</a>
   </nav>
   <div data-page-node-id="75Z7GmF06LZt4Uk4b4FZRA" class="hero-rule"></div>
@@ -705,6 +759,47 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
 </section>
 
 <!--pnid:Xcuavz3UPAdYP3QnKHoqzZ--><!-- ============ 总对照 ============ -->
+<!-- ============ 彩蛋与人间烟火 ============ -->
+<section class="fun-extras" id="fun-extras">
+  <div class="fun-head">
+    <div class="tag">TIME SYNC &amp; EVERYDAY LIFE</div>
+    <h3>同龄人错位感 · 原来他们活在同一个年代</h3>
+    <p class="sub">打破课本分科造成的时空错觉：把东方与西方的同代人放进同一张日历</p>
+  </div>
+  <div class="sync-grid">
+    <article class="sync-card"><span class="sync-yr">632年</span><h4>玄奘在印度游学那年，先知穆罕默德逝世</h4><p>629年前后玄奘西行天竺求法；632年他正在北印度参访佛寺，同年阿拉伯半岛的穆罕默德在麦地那归真，阿拉伯大征服随即拉开大幕。</p></article>
+    <article class="sync-card"><span class="sync-yr">732年</span><h4>查理·马特打赢图尔之战那年，李白 31 岁</h4><p>732年法兰克宫相查理·马特在图尔挡住阿拉伯骑兵；同年 31 岁的李白正寓居安陆、漫游求仕，离他“仰天大笑出门去”入长安供奉翰林还有十年。</p></article>
+    <article class="sync-card"><span class="sync-yr">754年</span><h4>鉴真抵达奈良同年，圣卜尼法斯殉道德意志</h4><p>753年底至754年初，双目失明的鉴真终于抵达奈良传律；754年6月，在德意志森林传教数十年的“日耳曼使徒”圣卜尼法斯在弗里西亚遇袭身亡。</p></article>
+  </div>
+  <div class="life-wrap">
+    <div class="life-title">
+      <div class="tag">ORDINARY PEOPLE</div>
+      <h4>普通人的一天 · 盛唐长安市民 vs 大马士革 / 君士坦丁堡市民</h4>
+    </div>
+    <div class="life-grid">
+      <div class="life-card cn">
+        <div class="life-side">中国 · 市井</div>
+        <div class="life-role">开元天宝年间的长安市民</div>
+        <ul class="life-list">
+          <li><b>餐桌</b>胡麻饼、毕罗（抓饭或馅饼）、炙羊肉配葡萄酒，饮茶之风已从南方北传；平日虽有宵禁，但上元节“金吾不禁夜”，满城花灯通宵达旦。</li>
+          <li><b>钱包</b>铜钱“开元通宝”通行全国，大额交易用绢帛；西市满街粟特胡商、波斯珠宝店与胡姬酒肆，穿胡服、听琵琶是街头潮流。</li>
+          <li><b>消遣</b>看马球、逛曲江踏青、传抄名家诗篇；寒门子弟最操心的则是如何考进士、托人“行卷”。</li>
+        </ul>
+      </div>
+      <div class="life-card wx">
+        <div class="life-side">西方 · 世界 · 市井</div>
+        <div class="life-role">倭马亚大马士革与拜占庭君士坦丁堡市民</div>
+        <ul class="life-list">
+          <li><b>餐桌</b>大马士革集市飘着烤馕、鹰嘴豆、椰枣、羊肉与香料味，甘蔗糖开始在西亚普及；君士坦丁堡市民则吃白面包、橄榄、咸鱼与香料葡萄酒。</li>
+          <li><b>钱包</b>金币第纳尔与拜占庭索利多金币信用极硬，横跨欧亚商路；逛大巴扎，或在君士坦丁堡赛马场为“蓝党 / 绿党”车队呐喊。</li>
+          <li><b>烦恼</b>大马士革非阿拉伯穆斯林抱怨税负不公；君士坦丁堡市民则时刻盯着城外的阿拉伯舰队和教堂里被刮掉的圣像。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="life-vs"><b>市井对照：</b>8世纪是真正意义上的“香辛料与胡风世纪”——长安吃着西域传来的胡饼，大马士革用着即将西传的中国造纸与丝绸，<b>商队比军队更早打通了欧亚</b>。</div>
+  </div>
+</section>
+
 <section data-page-node-id="lgTzFaD5GzSl2DMNqjy2JK" class="summary" id="summary">
   <h3 data-page-node-id="pNb6GhIILjkLwtlrcJDQt8"><!--pnid:aWxc6S7vlLNZGDDjq5K5l4-->总对照 · 黎明时代的中国与世界</h3>
   <p data-page-node-id="oplHBL7F3aDQZWEM3RgjJ3" class="sub"><!--pnid:cWmv3mxVkjgMCMTrIXkdO5-->六个维度，看清8世纪中叶的三足鼎立</p>

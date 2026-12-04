@@ -245,6 +245,59 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
   .tbl{font-size:12.5px}
   .tbl td,.tbl th{padding:10px 10px}
 }
+
+/* ============ 彩蛋与人间烟火（方案1+2） ============ */
+.fun-extras{padding-top:64px}
+.fun-head{text-align:center;margin-bottom:26px}
+.fun-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.fun-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.fun-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.sync-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:38px}
+.sync-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-top:2px solid var(--gold-dim);
+  border-radius:14px;padding:20px 20px 18px;transition:.25s;
+}
+.sync-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.38)}
+.sync-yr{
+  display:inline-block;font-family:var(--serif);font-size:12.5px;font-weight:700;
+  color:#241c0e;background:linear-gradient(180deg,#d8bc7d,#b3924f);
+  padding:2px 10px;border-radius:4px;letter-spacing:.08em;margin-bottom:10px;
+}
+.sync-card h4{font-family:var(--serif);font-size:16.5px;color:#f0e6cf;line-height:1.45;margin-bottom:8px;letter-spacing:.03em}
+.sync-card p{font-size:13.5px;color:var(--ink-dim);line-height:1.78}
+.life-wrap{
+  background:linear-gradient(160deg,rgba(201,169,98,.07),rgba(20,16,11,.55) 60%);
+  border:1px solid var(--gold-dim);border-radius:18px;padding:28px 30px 24px;
+}
+.life-title{text-align:center;margin-bottom:20px}
+.life-title .tag{font-size:11.5px;letter-spacing:.35em;color:var(--gold-dim)}
+.life-title h4{font-family:var(--serif);font-size:23px;color:var(--gold);margin-top:6px;letter-spacing:.08em}
+.life-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.life-card{
+  background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+}
+.life-card.cn{border-left:3px solid var(--cn)}
+.life-card.wx{border-right:3px solid var(--wx)}
+.life-side{font-size:11.5px;letter-spacing:.26em;font-weight:700;margin-bottom:6px}
+.life-card.cn .life-side{color:var(--cn)}
+.life-card.wx .life-side{color:var(--wx)}
+.life-role{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:12px}
+.life-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.life-list li{font-size:13.5px;color:var(--ink-dim);line-height:1.75}
+.life-list li b{
+  display:inline-block;font-size:11.5px;color:var(--gold);
+  border:1px solid rgba(201,169,98,.4);border-radius:4px;padding:0 6px;margin-right:7px;font-weight:600;
+}
+.life-vs{
+  margin-top:18px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.life-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .sync-grid,.life-grid{grid-template-columns:1fr}
+  .life-wrap{padding:20px 18px}
+}
 </style>
 </head>
 <body data-page-node-id="U02BL1yWVt4CI1AVuAI8W0">
@@ -274,6 +327,7 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
     <a data-page-node-id="h6OBguXyspDeFCBmZhWlLP" href="#ch3"><!--pnid:8o7vthaKSkEUUlm7t8ouvN-->叁 · 信仰与改制</a>
     <a data-page-node-id="PFAnJr9ZCPXfvt6AHMbEZT" href="#ch4"><!--pnid:mtlKgJrEdC8YFiAUR999wC-->肆 · 黄昏的答卷</a>
     <a data-page-node-id="oWIidlEvbFRuGs5sC4w2nX" href="#axial"><!--pnid:YLjK3AFHLlazOBSMEfsPah-->乱世的救赎</a>
+    <a href="#fun-extras">彩蛋与人间</a>
     <a data-page-node-id="wo0SJ2JwnGtdUfy3cI9lfl" href="#summary"><!--pnid:8NwbmHZ7IXMDEsaFFBNuAX-->总对照</a>
   </nav>
   <div data-page-node-id="5ubpH8eq477EI5MAmBQuLW" class="hero-rule"></div>
@@ -723,6 +777,47 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
 </section>
 
 <!--pnid:BLYBhWZQxE1nMkix9CYeJM--><!-- ============ 总对照 ============ -->
+<!-- ============ 彩蛋与人间烟火 ============ -->
+<section class="fun-extras" id="fun-extras">
+  <div class="fun-head">
+    <div class="tag">TIME SYNC &amp; EVERYDAY LIFE</div>
+    <h3>同龄人错位感 · 原来他们活在同一个年代</h3>
+    <p class="sub">打破课本分科造成的时空错觉：把东方与西方的同代人放进同一张日历</p>
+  </div>
+  <div class="sync-grid">
+    <article class="sync-card"><span class="sync-yr">354—365年</span><h4>陶渊明和圣奥古斯丁，几乎是同龄人</h4><p>奥古斯丁（354—430）比陶渊明（365—427）大 11 岁。两人都在帝国崩塌的乱世里寻找精神避难所：一个写下《上帝之城》，一个写下《桃花源记》。</p></article>
+    <article class="sync-card"><span class="sync-yr">410年</span><h4>西哥特人洗劫罗马那年，法显正在印度抄经</h4><p>410年阿拉里克攻破罗马，西方信仰震动；同年东晋高僧法显正在狮子国（今斯里兰卡）求取佛经，两年后乘商船九死一生回到青州，写下《佛国记》。</p></article>
+    <article class="sync-card"><span class="sync-yr">537年</span><h4>圣索菲亚大教堂落成时，梁武帝正在南京建寺</h4><p>537年查士丁尼在君士坦丁堡为圣索菲亚大教堂揭幕；同期建康（南京）的梁武帝萧衍已多次舍身同泰寺，“南朝四百八十寺”正值极盛。</p></article>
+  </div>
+  <div class="life-wrap">
+    <div class="life-title">
+      <div class="tag">ORDINARY PEOPLE</div>
+      <h4>普通人的一天 · 南北朝坞堡 / 均田农夫 vs 晚期罗马庄园隶农</h4>
+    </div>
+    <div class="life-grid">
+      <div class="life-card cn">
+        <div class="life-side">中国 · 市井</div>
+        <div class="life-role">南北朝普通百姓</div>
+        <ul class="life-list">
+          <li><b>餐桌</b>北方胡汉杂居带来了烤羊肉、奶酪（酪）与面食，《齐民要术》记下数十种酱醋发酵菜；江南则普遍吃稻米、莼菜羹与鱼虾。</li>
+          <li><b>生计</b>乱世先躲进宗族坞堡自保，北魏均田后领露田、桑田；若赋役过重，不少人选择削发为僧或依附寺院当“佛图户”。</li>
+          <li><b>寄托</b>听高僧讲经、凑钱在崖壁上凿一尊小佛像祈福，在朝不保夕的年代求一个来世安稳。</li>
+        </ul>
+      </div>
+      <div class="life-card wx">
+        <div class="life-side">西方 · 世界 · 市井</div>
+        <div class="life-role">西罗马解体前后的高卢 / 意大利隶农</div>
+        <ul class="life-list">
+          <li><b>餐桌</b>黑麦或大麦面包、燕麦粥、卷心菜汤与洋葱，肉食稀少，奶酪和劣质葡萄酒是难得的热量来源。</li>
+          <li><b>生计</b>帝国税吏催逼苛重，许多自由小农把土地献给大庄园主换取庇护，变成世代绑定在土地上的“隶农”（Colonus）——中世纪农奴的雏形。</li>
+          <li><b>寄托</b>城防崩溃时，往往是当地主教出面赈灾、赎回俘虏、与蛮族谈判，教堂钟声成了乱世里唯一的秩序信号。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="life-vs"><b>市井对照：</b>乱世里的普通人用脚投票——东方躲进坞堡与佛寺，西方投靠庄园与教堂；<b>大帝国退场的地方，基层保护伞立刻补位</b>。</div>
+  </div>
+</section>
+
 <section data-page-node-id="hfZRCR1WLsUit53He5jD6M" class="summary" id="summary">
   <h3 data-page-node-id="cHecYcaQVW2XPm2oTkrKlp"><!--pnid:zoneeQUw38Hc3xR7N227Jx-->总对照 · 黄昏时代的中国与世界</h3>
   <p data-page-node-id="4fE9WjFA6c1YqBy8zAVuAk" class="sub"><!--pnid:2XEUad2aCbUwxmcyFesZuB-->六个维度，看清两种「帝国黄昏」的答卷</p>

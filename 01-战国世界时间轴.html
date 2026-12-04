@@ -236,6 +236,59 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
   .tbl{font-size:12.5px}
   .tbl td,.tbl th{padding:10px 10px}
 }
+
+/* ============ 彩蛋与人间烟火（方案1+2） ============ */
+.fun-extras{padding-top:64px}
+.fun-head{text-align:center;margin-bottom:26px}
+.fun-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.fun-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.fun-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.sync-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:38px}
+.sync-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-top:2px solid var(--gold-dim);
+  border-radius:14px;padding:20px 20px 18px;transition:.25s;
+}
+.sync-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.38)}
+.sync-yr{
+  display:inline-block;font-family:var(--serif);font-size:12.5px;font-weight:700;
+  color:#241c0e;background:linear-gradient(180deg,#d8bc7d,#b3924f);
+  padding:2px 10px;border-radius:4px;letter-spacing:.08em;margin-bottom:10px;
+}
+.sync-card h4{font-family:var(--serif);font-size:16.5px;color:#f0e6cf;line-height:1.45;margin-bottom:8px;letter-spacing:.03em}
+.sync-card p{font-size:13.5px;color:var(--ink-dim);line-height:1.78}
+.life-wrap{
+  background:linear-gradient(160deg,rgba(201,169,98,.07),rgba(20,16,11,.55) 60%);
+  border:1px solid var(--gold-dim);border-radius:18px;padding:28px 30px 24px;
+}
+.life-title{text-align:center;margin-bottom:20px}
+.life-title .tag{font-size:11.5px;letter-spacing:.35em;color:var(--gold-dim)}
+.life-title h4{font-family:var(--serif);font-size:23px;color:var(--gold);margin-top:6px;letter-spacing:.08em}
+.life-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.life-card{
+  background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+}
+.life-card.cn{border-left:3px solid var(--cn)}
+.life-card.wx{border-right:3px solid var(--wx)}
+.life-side{font-size:11.5px;letter-spacing:.26em;font-weight:700;margin-bottom:6px}
+.life-card.cn .life-side{color:var(--cn)}
+.life-card.wx .life-side{color:var(--wx)}
+.life-role{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:12px}
+.life-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.life-list li{font-size:13.5px;color:var(--ink-dim);line-height:1.75}
+.life-list li b{
+  display:inline-block;font-size:11.5px;color:var(--gold);
+  border:1px solid rgba(201,169,98,.4);border-radius:4px;padding:0 6px;margin-right:7px;font-weight:600;
+}
+.life-vs{
+  margin-top:18px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.life-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .sync-grid,.life-grid{grid-template-columns:1fr}
+  .life-wrap{padding:20px 18px}
+}
 </style>
 </head>
 <body data-page-node-id="VVf7CsWrHqybQmpTgWpcha">
@@ -261,6 +314,7 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
     <a data-page-node-id="JtnMj5ATbqMrEfvSFErQ3M" href="#ch3"><!--pnid:i8S9TPo7xMfYsSrYtAjGxu-->叁 · 整合与东征</a>
     <a data-page-node-id="2M3hX9yYwGzeuJfeEdXeVa" href="#axial"><!--pnid:wTamacFGHymI4aoHUKenjL-->轴心下半场</a>
     <a data-page-node-id="iEhz26YHqJ8MXuRQ4GzYi0" href="#ch4"><!--pnid:wZ5pBEMNlsogbTDbOUI2Ha-->肆 · 争鸣与统一</a>
+    <a href="#fun-extras">彩蛋与人间</a>
     <a data-page-node-id="HyIGQXsiFi6nO8baE7z7Ix" href="#summary"><!--pnid:72A7VesXYG485Tj24Kuu1t-->总对照</a>
   </nav>
   <div data-page-node-id="wCRfbgYliljZ6JSlnrDvuE" class="hero-rule"></div>
@@ -763,6 +817,47 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
 </section>
 
 <!--pnid:ARpglHVPINSonh3pmGJIMf--><!-- ============ 总对照 ============ -->
+<!-- ============ 彩蛋与人间烟火 ============ -->
+<section class="fun-extras" id="fun-extras">
+  <div class="fun-head">
+    <div class="tag">TIME SYNC &amp; EVERYDAY LIFE</div>
+    <h3>同龄人错位感 · 原来他们活在同一个年代</h3>
+    <p class="sub">打破课本分科造成的时空错觉：把东方与西方的同代人放进同一张日历</p>
+  </div>
+  <div class="sync-grid">
+    <article class="sync-card"><span class="sync-yr">前399年</span><h4>苏格拉底饮毒那年，墨子已步入晚年</h4><p>前399年雅典陪审团判处苏格拉底死刑；此时中国战国初期的墨子（约前470—前390）已近暮年，墨家弟子正奔走列国践行“兼爱非攻”。</p></article>
+    <article class="sync-card"><span class="sync-yr">前338年</span><h4>商鞅车裂同年，18岁的亚历山大初露锋芒</h4><p>前338年秦孝公卒、商鞅被车裂，但秦法未废；同年在希腊喀罗尼亚战役中，18岁的亚历山大率马其顿骑兵击溃底比斯圣队，希腊城邦自由终结。</p></article>
+    <article class="sync-card"><span class="sync-yr">约前256年</span><h4>李冰建都江堰那年，布匿战争正打得火热</h4><p>前256年周王室灭亡、李冰在蜀郡修都江堰，同年前后刘邦出生；地中海西岸的罗马与迦太基正深陷第一次布匿战争（前264—前241），汉尼拔将在前247年诞生。</p></article>
+  </div>
+  <div class="life-wrap">
+    <div class="life-title">
+      <div class="tag">ORDINARY PEOPLE</div>
+      <h4>普通人的一天 · 秦国编户农夫 vs 希腊化亚历山大里亚市民</h4>
+    </div>
+    <div class="life-grid">
+      <div class="life-card cn">
+        <div class="life-side">中国 · 市井</div>
+        <div class="life-role">商鞅变法后的秦国农夫</div>
+        <ul class="life-list">
+          <li><b>餐桌</b>小米饭、豆粥配腌菜（菹），铁农具普及后粮食增产，但战时余粮多须纳赋；调味靠盐、梅醋与花椒。</li>
+          <li><b>钱包</b>使用秦半两圆钱；什伍连坐之下出门需持“验”（通行证），睡虎地秦简里连“偷摘桑叶值多少钱怎么罚”都写得明明白白。</li>
+          <li><b>出路</b>靠斩敌首级换“二十等军功爵”——一首一级，可免徭役、分田宅，改命全在战场。</li>
+        </ul>
+      </div>
+      <div class="life-card wx">
+        <div class="life-side">西方 · 世界 · 市井</div>
+        <div class="life-role">托勒密王朝亚历山大里亚市民</div>
+        <ul class="life-list">
+          <li><b>餐桌</b>小麦面包、扁豆汤、腌鱼、橄榄油与大蒜，港口商船源源不断带来尼罗河谷的粮食与爱琴海的葡萄酒。</li>
+          <li><b>钱包</b>通用希腊语（Koine）与托勒密银币；白天在港口货栈或工坊做工，傍晚看露天戏剧、逛公共浴场。</li>
+          <li><b>烦恼</b>不必像古典城邦公民那样天天操心政治投票，但要面对王室垄断的油税、盐税与繁复的纸草契约文书。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="life-vs"><b>市井对照：</b>战国秦民活在高度动员的“耕战打卡系统”里，希腊化市民活在商业港口的“跨国大都会”里——<b>一个向上攀登靠军功，一个安身立命靠手艺与商路</b>。</div>
+  </div>
+</section>
+
 <section data-page-node-id="KKzWLsvq1J2mivfGYWFM1I" class="summary" id="summary">
   <h3 data-page-node-id="5K0TzOjWOkt5g4l4hfnaUV"><!--pnid:HJ8u5GYdvJi0td3E2lO7bv-->总对照 · 战国时代的中国与世界</h3>
   <p data-page-node-id="BLsUfIQzmmbhHJFTuHeWjR" class="sub"><!--pnid:ue5t0UIA7gRgiVz0GeQ94g-->六个维度，看清同一时间轴两端的格局</p>

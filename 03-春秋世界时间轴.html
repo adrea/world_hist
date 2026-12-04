@@ -232,6 +232,59 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
   .tbl{font-size:12.5px}
   .tbl td,.tbl th{padding:10px 10px}
 }
+
+/* ============ 彩蛋与人间烟火（方案1+2） ============ */
+.fun-extras{padding-top:64px}
+.fun-head{text-align:center;margin-bottom:26px}
+.fun-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.fun-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.fun-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.sync-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:38px}
+.sync-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-top:2px solid var(--gold-dim);
+  border-radius:14px;padding:20px 20px 18px;transition:.25s;
+}
+.sync-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.38)}
+.sync-yr{
+  display:inline-block;font-family:var(--serif);font-size:12.5px;font-weight:700;
+  color:#241c0e;background:linear-gradient(180deg,#d8bc7d,#b3924f);
+  padding:2px 10px;border-radius:4px;letter-spacing:.08em;margin-bottom:10px;
+}
+.sync-card h4{font-family:var(--serif);font-size:16.5px;color:#f0e6cf;line-height:1.45;margin-bottom:8px;letter-spacing:.03em}
+.sync-card p{font-size:13.5px;color:var(--ink-dim);line-height:1.78}
+.life-wrap{
+  background:linear-gradient(160deg,rgba(201,169,98,.07),rgba(20,16,11,.55) 60%);
+  border:1px solid var(--gold-dim);border-radius:18px;padding:28px 30px 24px;
+}
+.life-title{text-align:center;margin-bottom:20px}
+.life-title .tag{font-size:11.5px;letter-spacing:.35em;color:var(--gold-dim)}
+.life-title h4{font-family:var(--serif);font-size:23px;color:var(--gold);margin-top:6px;letter-spacing:.08em}
+.life-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.life-card{
+  background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+}
+.life-card.cn{border-left:3px solid var(--cn)}
+.life-card.wx{border-right:3px solid var(--wx)}
+.life-side{font-size:11.5px;letter-spacing:.26em;font-weight:700;margin-bottom:6px}
+.life-card.cn .life-side{color:var(--cn)}
+.life-card.wx .life-side{color:var(--wx)}
+.life-role{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:12px}
+.life-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.life-list li{font-size:13.5px;color:var(--ink-dim);line-height:1.75}
+.life-list li b{
+  display:inline-block;font-size:11.5px;color:var(--gold);
+  border:1px solid rgba(201,169,98,.4);border-radius:4px;padding:0 6px;margin-right:7px;font-weight:600;
+}
+.life-vs{
+  margin-top:18px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.life-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .sync-grid,.life-grid{grid-template-columns:1fr}
+  .life-wrap{padding:20px 18px}
+}
 </style>
 </head>
 <body data-page-node-id="oc4wjMzoUwVPwiUviGhZEJ">
@@ -252,6 +305,7 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
     <a data-page-node-id="JeoWHKzBDSJsMZ1fWOn0bk" href="#axial"><!--pnid:H6rgZGbPWBImQIL1X4Z1SN-->轴心时代</a>
     <a data-page-node-id="brlHMRYnVxe3nI2KPEgJYq" href="#ch3"><!--pnid:8jG7OwU10JjOjw40dQF2Sz-->叁 · 两极与帝国</a>
     <a data-page-node-id="znm8KEsgjzvxByoLRlDDwO" href="#ch4"><!--pnid:jgl9Mud9NhN4XDMgmuDX0C-->肆 · 双线高潮</a>
+    <a href="#fun-extras">彩蛋与人间</a>
     <a data-page-node-id="6oIxfPNAYjXQXJYJQjiOzA" href="#summary"><!--pnid:UzuQBBdNMUG16lmGVrJ0rL-->总对照</a>
   </nav>
   <div data-page-node-id="FSRnnHxxaiknaslWJF5XLd" class="hero-rule"></div>
@@ -678,6 +732,47 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
 </section>
 
 <!--pnid:Ik6GlKkcgsaz6HrPmQoClc--><!-- ============ 总对照 ============ -->
+<!-- ============ 彩蛋与人间烟火 ============ -->
+<section class="fun-extras" id="fun-extras">
+  <div class="fun-head">
+    <div class="tag">TIME SYNC &amp; EVERYDAY LIFE</div>
+    <h3>同龄人错位感 · 原来他们活在同一个年代</h3>
+    <p class="sub">打破课本分科造成的时空错觉：把东方与西方的同代人放进同一张日历</p>
+  </div>
+  <div class="sync-grid">
+    <article class="sync-card"><span class="sync-yr">约前551年</span><h4>孔子出生那年，居鲁士刚灭米底建波斯</h4><p>鲁国陬邑迎来孔丘（前551）前后，波斯国王居鲁士灭米底（前550），阿契美尼德帝国初成。一位将在东方整理六经，一位正在西亚缔造跨洲帝国。</p></article>
+    <article class="sync-card"><span class="sync-yr">前509年</span><h4>罗马赶走国王那年，孙武正在吴国练兵前夜</h4><p>前509年罗马驱逐最后一位国王塔克文、建立共和国；仅三年后（前506），吴王阖闾与孙武、伍子胥便五战破楚攻入郢都。共和政治与《孙子兵法》几乎同龄。</p></article>
+    <article class="sync-card"><span class="sync-yr">前479年</span><h4>孔子去世同年，希腊彻底击退波斯陆军</h4><p>前479年春，72岁的孔子在鲁国病逝；同年夏秋，希腊联军在普拉提亚打赢希波战争陆战决战。东方失去了“素王”，西方即将步入雅典古典黄金时代。</p></article>
+  </div>
+  <div class="life-wrap">
+    <div class="life-title">
+      <div class="tag">ORDINARY PEOPLE</div>
+      <h4>普通人的一天 · 春秋中原国人 vs 同期雅典公民</h4>
+    </div>
+    <div class="life-grid">
+      <div class="life-card cn">
+        <div class="life-side">中国 · 市井</div>
+        <div class="life-role">鲁国 / 郑国普通国人</div>
+        <ul class="life-list">
+          <li><b>餐桌</b>主食是小米（粟）、黍和大豆（菽），菜吃葵菜与芜菁，肉食多为猪肉、狗肉，逢祭祀才分到胙肉；喝的是浊米酒（醴）。</li>
+          <li><b>钱包</b>早期仍以物易物或用贝币，春秋晚期中原陆续出现铲形青铜布币；普通人步行，乘马车是士大夫以上特权。</li>
+          <li><b>烦恼</b>农忙种地、农闲服兵役与劳役；既盼国君少加赋税，又怕邻国兴兵“伐我鄙”。</li>
+        </ul>
+      </div>
+      <div class="life-card wx">
+        <div class="life-side">西方 · 世界 · 市井</div>
+        <div class="life-role">前6—前5世纪雅典普通公民</div>
+        <ul class="life-list">
+          <li><b>餐桌</b>大麦糊、全麦面包配橄榄油、无花果和奶酪，偶尔吃烤鱼；葡萄酒必须兑水喝（直接喝纯酒被视作蛮族习俗）。</li>
+          <li><b>钱包</b>前6世纪雅典已广泛流通银币（“猫头鹰”德拉克马银币逐步流行）；去市场（阿哥拉）买菜顺便听演说。</li>
+          <li><b>烦恼</b>去公民大会投票、轮值陪审团；最大焦虑是开战时得自备青铜盾矛上阵，显贵则要防着被陶片放逐。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="life-vs"><b>市井对照：</b>春秋中原还在吃小米粥、用布币起步，爱琴海边已经流行“兑水葡萄酒＋银币赶集”——但两边普通人的共同头疼事一模一样：<b>打仗都要自己扛兵器</b>。</div>
+  </div>
+</section>
+
 <section data-page-node-id="KwBqlE5OXTfYCDWqNqhuID" class="summary" id="summary">
   <h3 data-page-node-id="8OSFTjibCr82YzDgmB85rj"><!--pnid:zLIZPIs1rLOT7i2rd6JpA0-->总对照 · 春秋时代的中国与世界</h3>
   <p data-page-node-id="2Ne5bifKm4yyjbTfIA4kLH" class="sub"><!--pnid:PmZ3SaIifkQMnPvbTynOL6-->六个维度，看清同一时间轴两端的格局</p>
