@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同一条时间轴 · 铁幕与起飞（1949—1991）中国与世界</title>
+<style>
+
+:root{
+  --bg:#14100b; --bg2:#1b1610; --card:#211b13; --card2:#262017;
+  --line:#3b3226; --line2:#4a3f30;
+  --gold:#c9a962; --gold-dim:#8f7a4e; --ink:#e8ddc8; --ink-dim:#a99a80; --ink-faint:#7d715c;
+  --cn:#c0554a; --cn-dim:#8a463e; --wx:#6b93b5; --wx-dim:#4c6e8c;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -5%, rgba(201,169,98,.10), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,255,255,.012) 46px 47px);
+}
+::selection{background:rgba(201,169,98,.35)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ============ HERO ============ */
+.hero{text-align:center;padding:72px 22px 40px;position:relative}
+.hero-badge{
+  display:inline-block;font-size:13px;letter-spacing:.35em;color:var(--gold);
+  border:1px solid var(--gold-dim);padding:6px 18px 6px 22px;border-radius:999px;margin-bottom:26px;
+}
+.series-nav{margin-bottom:18px}
+.series-nav a{color:var(--ink-faint);text-decoration:none;font-size:13px;letter-spacing:.1em;transition:.25s}
+.series-nav a:hover{color:var(--gold)}
+.series-nav .cur{color:var(--gold);font-size:13px;letter-spacing:.1em}
+.series-nav .sep{color:var(--line2);margin:0 10px}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(34px,6vw,58px);font-weight:700;letter-spacing:.06em;
+  background:linear-gradient(180deg,#f2e7cd,#c9a962 85%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero .yrs{
+  font-family:var(--serif);font-size:clamp(20px,3.4vw,30px);color:var(--ink-dim);letter-spacing:.18em;
+  display:block;margin-top:10px;-webkit-text-fill-color:var(--ink-dim);
+}
+.hero-sub{max-width:700px;margin:22px auto 0;color:var(--ink-dim);font-size:15.5px}
+.legend{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:28px;flex-wrap:wrap}
+.lg{font-size:13.5px;padding:5px 14px;border-radius:6px;letter-spacing:.2em;font-weight:600}
+.lg.cn{color:#f0b9b1;background:rgba(192,85,74,.14);border:1px solid rgba(192,85,74,.45)}
+.lg.wx{color:#bcd4e8;background:rgba(107,147,181,.13);border:1px solid rgba(107,147,181,.45)}
+.legend .axis-line{width:70px;height:1px;background:linear-gradient(90deg,var(--cn),var(--gold),var(--wx))}
+.chapters{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
+.chapters a{
+  color:var(--ink-dim);text-decoration:none;font-size:13px;padding:7px 16px;border:1px solid var(--line);
+  border-radius:8px;transition:.25s;letter-spacing:.05em;
+}
+.chapters a:hover{color:var(--gold);border-color:var(--gold-dim);transform:translateY(-1px)}
+.hero-rule{width:100%;max-width:1180px;margin:44px auto 0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim) 30%,var(--gold-dim) 70%,transparent)}
+
+/* ============ 章节 ============ */
+.chapter{padding-top:70px}
+.ch-head{display:flex;align-items:center;gap:20px;margin-bottom:38px}
+.ch-no{
+  font-family:var(--serif);font-size:52px;color:transparent;line-height:1;font-weight:700;
+  -webkit-text-stroke:1.2px var(--gold-dim);flex-shrink:0;
+}
+.ch-head h3{font-family:var(--serif);font-size:29px;letter-spacing:.12em;color:var(--ink)}
+.ch-head .ch-range{color:var(--gold);font-size:13.5px;letter-spacing:.14em;margin-top:3px}
+.ch-head .ch-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);min-width:40px}
+
+/* ============ 双轨时间轴 ============ */
+.tl{position:relative}
+.tl::before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);
+  background:linear-gradient(180deg,var(--cn) 0%,var(--gold) 45%,var(--wx) 100%);opacity:.5;
+}
+.row{display:grid;grid-template-columns:1fr 84px 1fr;align-items:stretch;margin-bottom:34px;position:relative}
+.mid{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+.mid .node{
+  width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);
+  margin-top:34px;box-shadow:0 0 0 4px rgba(201,169,98,.15);
+}
+.mid .yr{
+  font-family:var(--serif);color:var(--ink-faint);font-size:13px;margin-top:10px;white-space:nowrap;
+  writing-mode:vertical-rl;letter-spacing:.12em;
+}
+.card{
+  background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);
+  border-radius:14px;padding:24px 24px 20px;position:relative;
+  opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease,box-shadow .3s;
+}
+.card.in{opacity:1;transform:none}
+.card:hover{box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.row .cell-l{grid-column:1;grid-row:1}
+.row .cell-r{grid-column:3;grid-row:1}
+.card.cn{border-left:3px solid var(--cn)}
+.card.wx{border-right:3px solid var(--wx);text-align:left}
+.card-side{font-size:11.5px;letter-spacing:.3em;font-weight:700;margin-bottom:10px}
+.card.cn .card-side{color:var(--cn)}
+.card.wx .card-side{color:var(--wx)}
+.card .year{
+  font-family:var(--serif);font-size:31px;color:var(--gold);letter-spacing:.03em;line-height:1.15;font-weight:700;
+}
+.card h4{font-family:var(--serif);font-size:19.5px;margin:7px 0 10px;letter-spacing:.04em;color:#f0e6cf}
+.card .desc{font-size:14.5px;color:var(--ink-dim);margin-bottom:16px}
+.card .desc b{color:var(--ink);font-weight:600}
+.card figure{margin:0 0 16px}
+.card figure img{
+  width:100%;display:block;border-radius:9px;border:1px solid rgba(255,255,255,.08);
+  cursor:zoom-in;transition:filter .3s;
+}
+.card figure img:hover{filter:brightness(1.08)}
+.card figcaption{font-size:12px;color:var(--ink-faint);margin-top:7px;letter-spacing:.02em}
+.vs{
+  background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);border-radius:10px;
+  padding:13px 15px 12px;position:relative;margin-top:4px;
+}
+.vs-tag{
+  position:absolute;top:-10px;left:14px;background:linear-gradient(180deg,#d8bc7d,#b3924f);
+  color:#241c0e;font-size:11px;font-weight:700;letter-spacing:.22em;padding:2px 12px;border-radius:4px;
+}
+.vs p{font-size:13.5px;color:#cdbf9e;line-height:1.8}
+.vs p b{color:var(--gold)}
+
+/* 无图引言卡 */
+.quote-card blockquote{
+  font-family:var(--serif);font-size:18px;color:#e6d5ac;line-height:1.9;letter-spacing:.06em;
+  border-left:3px solid var(--gold-dim);padding:6px 0 6px 16px;margin:6px 0 16px;
+}
+.quote-card.wxq blockquote{border-left:none;border-right:3px solid var(--gold-dim);padding:6px 16px 6px 0}
+
+/* 横跨专题卡 */
+.wide-row{grid-column:1/-1;margin-bottom:34px;opacity:0;transform:translateY(26px);transition:.7s}
+.wide-row.in{opacity:1;transform:none}
+.wide-card{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;
+  background:linear-gradient(120deg,rgba(201,169,98,.10),rgba(107,147,181,.07));
+  border:1px solid var(--gold-dim);border-radius:16px;padding:26px 30px;
+}
+.wide-card h4{font-family:var(--serif);font-size:22px;color:var(--gold);letter-spacing:.06em;margin-bottom:10px}
+.wide-card .col p{font-size:14px;color:var(--ink-dim)}
+.wide-card figure{margin:14px 0 0}
+.wide-card img{width:100%;border-radius:9px;border:1px solid rgba(255,255,255,.08);cursor:zoom-in;display:block}
+.wide-card figcaption{font-size:12px;color:var(--ink-faint);margin-top:7px}
+
+/* ============ 专栏 ============ */
+.axial{
+  margin:60px 0 10px;border:1px solid var(--gold-dim);border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(201,169,98,.10),rgba(20,16,11,.6) 55%);
+}
+.axial-head{padding:34px 40px 8px;text-align:center}
+.axial-head .tag{font-size:12px;letter-spacing:.4em;color:var(--gold-dim)}
+.axial-head h3{font-family:var(--serif);font-size:30px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.axial-head .en{color:var(--ink-faint);font-size:13px;letter-spacing:.3em;margin-top:4px}
+.axial-intro{max-width:780px;margin:14px auto 0;padding:0 40px;color:var(--ink-dim);font-size:14.5px;text-align:center}
+.axial-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:28px 40px 30px}
+.axial-grid .person{
+  background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:.25s;
+}
+.axial-grid .person:hover{border-color:var(--gold-dim);transform:translateY(-3px)}
+.person .who{font-family:var(--serif);font-size:16.5px;color:#eee2c6}
+.person .life{font-size:11.5px;color:var(--gold);margin:2px 0 7px;letter-spacing:.04em}
+.person .what{font-size:12.5px;color:var(--ink-dim);line-height:1.65}
+.axial-media{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;padding:0 40px 36px}
+.axial-media figure{margin:0}
+.axial-media img{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.09);cursor:zoom-in;display:block}
+.axial-media figcaption{font-size:12px;color:var(--ink-faint);margin-top:8px}
+.axial-media .note{font-size:14px;color:var(--ink-dim)}
+.axial-media .note b{color:var(--gold)}
+
+/* ============ 对比总表 ============ */
+.summary{padding-top:70px}
+.summary h3{font-family:var(--serif);font-size:29px;letter-spacing:.1em;text-align:center}
+.summary .sub{text-align:center;color:var(--ink-dim);font-size:14px;margin:10px 0 30px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th{
+  background:linear-gradient(180deg,#3a311f,#33291a);padding:13px 16px;text-align:left;
+  font-family:var(--serif);letter-spacing:.12em;font-size:15px;color:var(--gold);
+  border-bottom:1px solid var(--line2);
+}
+.tbl th.c{color:#f0b9b1} .tbl th.w{color:#bcd4e8}
+.tbl td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-dim)}
+.tbl td:first-child{
+  font-family:var(--serif);color:var(--ink);white-space:nowrap;font-weight:600;letter-spacing:.05em;
+}
+.tbl tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.tbl tr:last-child td{border-bottom:none}
+
+/* 洞察卡 */
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.insight{
+  border:1px solid var(--line);border-left:3px solid var(--gold-dim);border-radius:10px;
+  padding:18px 22px;background:var(--bg2);
+}
+.insight b{display:block;font-family:var(--serif);color:var(--gold);font-size:16px;margin-bottom:6px;letter-spacing:.05em}
+.insight p{font-size:13.5px;color:var(--ink-dim)}
+
+/* 下一辑预告 */
+.next{
+  margin:56px auto 0;max-width:860px;border:1px dashed var(--gold-dim);border-radius:16px;
+  padding:30px 36px;text-align:center;
+  background:linear-gradient(120deg,rgba(201,169,98,.08),rgba(107,147,181,.06));
+}
+.next .n-tag{font-size:12px;letter-spacing:.4em;color:var(--gold-dim)}
+.next h4{font-family:var(--serif);font-size:24px;color:var(--gold);letter-spacing:.08em;margin:10px 0 12px}
+.next p{font-size:14px;color:var(--ink-dim);max-width:680px;margin:0 auto}
+
+/* ============ FOOTER ============ */
+footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 22px 44px;text-align:center}
+footer .f1{font-family:var(--serif);color:var(--gold);letter-spacing:.2em;font-size:15px}
+footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px auto 0;line-height:1.9}
+
+/* Lightbox */
+#lb{
+  position:fixed;inset:0;background:rgba(8,6,3,.92);display:none;align-items:center;justify-content:center;
+  z-index:99;cursor:zoom-out;padding:30px;
+}
+#lb.show{display:flex}
+#lb img{max-width:94vw;max-height:92vh;border-radius:8px;box-shadow:0 20px 80px rgba(0,0,0,.8)}
+#lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--ink-dim);font-size:13px}
+
+/* ============ 响应式 ============ */
+@media (max-width:860px){
+  .tl::before{left:20px;transform:none}
+  .row{grid-template-columns:44px 1fr;margin-bottom:26px}
+  .row .cell-l,.row .cell-r{grid-column:2}
+  .row .cell-l{grid-row:1}
+  .row .cell-r{grid-row:2;margin-top:-8px}
+  .mid{grid-column:1;grid-row:1/span 2;flex-direction:row;justify-content:flex-start}
+  .mid .node{margin-top:30px;width:11px;height:11px}
+  .mid .yr{writing-mode:horizontal-tb;font-size:11px;margin:26px 0 0 6px}
+  .axial-grid{grid-template-columns:1fr 1fr;padding:22px 22px 24px}
+  .axial-head{padding:26px 22px 6px}
+  .axial-media{grid-template-columns:1fr;padding:0 22px 28px}
+  .wide-card{grid-template-columns:1fr !important;padding:22px}
+  .insights{grid-template-columns:1fr}
+  .card{padding:20px 18px 18px}
+  .tbl{font-size:12.5px}
+  .tbl td,.tbl th{padding:10px 10px}
+}
+
+/* ============ 彩蛋与人间烟火（方案1+2） ============ */
+.fun-extras{padding-top:64px}
+.fun-head{text-align:center;margin-bottom:26px}
+.fun-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.fun-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.fun-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.sync-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:38px}
+.sync-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-top:2px solid var(--gold-dim);
+  border-radius:14px;padding:20px 20px 18px;transition:.25s;
+}
+.sync-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.38)}
+.sync-yr{
+  display:inline-block;font-family:var(--serif);font-size:12.5px;font-weight:700;
+  color:#241c0e;background:linear-gradient(180deg,#d8bc7d,#b3924f);
+  padding:2px 10px;border-radius:4px;letter-spacing:.08em;margin-bottom:10px;
+}
+.sync-card h4{font-family:var(--serif);font-size:16.5px;color:#f0e6cf;line-height:1.45;margin-bottom:8px;letter-spacing:.03em}
+.sync-card p{font-size:13.5px;color:var(--ink-dim);line-height:1.78}
+.life-wrap{
+  background:linear-gradient(160deg,rgba(201,169,98,.07),rgba(20,16,11,.55) 60%);
+  border:1px solid var(--gold-dim);border-radius:18px;padding:28px 30px 24px;
+}
+.life-title{text-align:center;margin-bottom:20px}
+.life-title .tag{font-size:11.5px;letter-spacing:.35em;color:var(--gold-dim)}
+.life-title h4{font-family:var(--serif);font-size:23px;color:var(--gold);margin-top:6px;letter-spacing:.08em}
+.life-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.life-card{
+  background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+}
+.life-card.cn{border-left:3px solid var(--cn)}
+.life-card.wx{border-right:3px solid var(--wx)}
+.life-side{font-size:11.5px;letter-spacing:.26em;font-weight:700;margin-bottom:6px}
+.life-card.cn .life-side{color:var(--cn)}
+.life-card.wx .life-side{color:var(--wx)}
+.life-role{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:12px}
+.life-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.life-list li{font-size:13.5px;color:var(--ink-dim);line-height:1.75}
+.life-list li b{
+  display:inline-block;font-size:11.5px;color:var(--gold);
+  border:1px solid rgba(201,169,98,.4);border-radius:4px;padding:0 6px;margin-right:7px;font-weight:600;
+}
+.life-vs{
+  margin-top:18px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.life-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .sync-grid,.life-grid{grid-template-columns:1fr}
+  .life-wrap{padding:20px 18px}
+}
+
+/* ============ 辑间翻页导航 ============ */
+.ep-pager{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;
+  margin-top:46px;padding-top:28px;border-top:1px solid var(--line);
+}
+.ep-btn{
+  display:inline-flex;flex-direction:column;gap:3px;text-decoration:none;
+  padding:14px 20px;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  color:var(--ink);transition:.22s;
+}
+.ep-btn:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.38)}
+.ep-btn .ep-lbl{font-size:11px;letter-spacing:.22em;color:var(--ink-faint)}
+.ep-btn .ep-name{font-family:var(--serif);font-size:15.5px;color:#f0e6cf;letter-spacing:.04em}
+.ep-btn.prev{align-items:flex-start;justify-self:start}
+.ep-btn.next{
+  align-items:flex-end;justify-self:end;text-align:right;
+  border-color:var(--gold-dim);
+  background:linear-gradient(160deg,rgba(201,169,98,.16),rgba(33,27,19,.95));
+}
+.ep-btn.next .ep-lbl{color:var(--gold)}
+.ep-btn.next .ep-name{color:var(--gold);font-weight:700}
+.ep-btn.home{
+  align-items:center;justify-self:center;padding:12px 18px;
+  font-family:var(--serif);font-size:13.5px;color:var(--ink-dim);letter-spacing:.12em;
+}
+.ep-btn.home:hover{color:var(--gold)}
+.ep-spacer{display:block}
+@media (max-width:860px){
+  .ep-pager{grid-template-columns:1fr;gap:10px}
+  .ep-btn.prev,.ep-btn.next,.ep-btn.home{width:100%;justify-self:stretch;align-items:center;text-align:center}
+  .ep-spacer{display:none}
+}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">世界史对照系列 · 第十辑</div>
+  <div class="series-nav">
+    <a href="01-春秋世界时间轴.html">← 第一辑 · 春秋</a><span class="sep">|</span>
+    <a href="02-战国世界时间轴.html">← 第二辑 · 战国</a><span class="sep">|</span>
+    <a href="03-秦汉罗马时间轴.html">← 第三辑 · 秦汉与罗马</a><span class="sep">|</span>
+    <a href="04-三国两晋罗马衰亡时间轴.html">← 第四辑 · 黄昏</a><span class="sep">|</span>
+    <a href="05-隋唐阿拉伯拜占庭时间轴.html">← 第五辑 · 黎明</a><span class="sep">|</span>
+    <a href="06-分裂与融汇时间轴.html">← 第六辑 · 融汇</a><span class="sep">|</span>
+    <a href="07-大陆的路口时间轴.html">← 第七辑 · 大陆的路口</a><span class="sep">|</span>
+    <a href="08-明清世界时间轴.html">← 第八辑 · 明清换轨</a><span class="sep">|</span>
+    <a href="09-崩塌与重构时间轴.html">← 第九辑 · 崩塌与重构</a><span class="sep">|</span>
+    <span class="cur">第十辑 · 铁幕与起飞（1949—1991）</span>
+  </div>
+  <h1>铁幕与起飞</h1>
+  <span class="yrs">工业化与改革开放 · 1949 — 1991 ｜ 冷战 · 登月 · 硅谷 · 1949 — 1991</span>
+  <p class="hero-sub">左轨中国，右轨冷战双极与战后起飞的世界。这四十二年里，人类在核威慑的钢丝上走完了惊心动魄的一程：中国建起独立工业体系与“两弹一星”，并在1978年推开改革开放大门；世界经历了阿波罗登月、日本与四小龙腾飞、石油危机、个人电脑革命与苏联解体——<b>当铁幕落下，全球化的大门轰然敞开</b>。</p>
+  <div class="legend">
+    <span class="lg cn">中国 · 奠基与开放</span>
+    <span class="axis-line"></span>
+    <span class="lg wx">美国 · 苏联 · 欧洲 · 日韩</span>
+  </div>
+  <nav class="chapters">
+    <a href="#ch1">壹 · 铁幕与奠基</a>
+    <a href="#ch2">贰 · 星辰与互联</a>
+    <a href="#ch3">叁 · 破冰与换挡</a>
+    <a href="#ch4">肆 · 铁幕落幕</a>
+    <a href="#axial">星海与代码</a>
+    <a href="#fun-extras">彩蛋与人间</a>
+    <a href="#summary">总对照</a>
+  </nav>
+  <div class="hero-rule"></div>
+</header>
+
+<main class="wrap">
+
+<section class="chapter" id="ch1">
+  <div class="chap-head">
+    <span class="chap-num">壹</span>
+    <div class="chap-txt">
+      <h2>铁幕与奠基</h2>
+      <p>1950 — 1963 · 双极对峙下的工业起步</p>
+    </div>
+  </div>
+  <div class="tl">
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1950 — 1957</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · CHINA</div>
+        <div class="year">1953 — 1957年</div>
+        <h4>“一五”计划与武汉长江大桥</h4>
+        
+        <p class="desc">抗美援朝（1950—1953）后，中国依托156项重点工程启动第一个五年计划：鞍钢、一汽、沈阳飞机制造厂陆续投产，<b>1957年武汉长江大桥通车，“一桥飞架南北”</b>——中国第一次拥有了自己的现代重工业骨架。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>几乎同期，西欧与日本也在战后废墟上高速重建——<b>1950年代是全人类工业化速度最快的黄金十年之一</b>，只不过冷战铁幕把世界切成了两套供应链。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">欧美 · 苏联 · 日本</div>
+        <div class="year">1951 — 1957年</div>
+        <h4>欧洲煤钢共同体与斯普特尼克升空</h4>
+        
+        <p class="desc">1951年法德等六国签署条约组建欧洲煤钢共同体（欧盟前身），用经济绑定终结百年宿怨；<b>1957年苏联发射世界第一颗人造卫星“斯普特尼克1号”</b>，太空竞赛正式打响，美国随即成立 NASA 与 ARPA。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>武汉长江大桥通车与第一颗人造卫星上天发生在同一年（1957）——<b>中国在补齐铁路与钢铁的百年功课，美苏已把竞争推向大气层之外</b>。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="ch2">
+  <div class="chap-head">
+    <span class="chap-num">贰</span>
+    <div class="chap-txt">
+      <h2>星辰与互联</h2>
+      <p>1964 — 1973 · 两弹一星、登月与阿帕网</p>
+    </div>
+  </div>
+  <div class="tl">
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1964 — 1970</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · CHINA</div>
+        <div class="year">1964 — 1970年</div>
+        <h4>“两弹一星” · 战略自主的底牌</h4>
+        
+        <p class="desc">在外部封锁与国内曲折背景下，中国科研团队于罗布泊与酒泉接连突破：<b>1964年第一颗原子弹、1967年第一颗氢弹、1970年“东方红一号”人造卫星升空</b>；1972—1973年青蒿素与杂交水稻相继育成。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>战略科技的自力更生为中国赢得了大国安全底线——<b>但民用经济与日常消费的短板，要等到下一个十年才迎来总爆发</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">日韩 · 新加坡</div>
+        <div class="year">1964 — 1970年代</div>
+        <h4>东京奥运新干线与东亚四小龙腾飞</h4>
+        
+        <p class="desc">1964年日本开通世界首条高速铁路（东海道新干线）并举办东京奥运会，1968年跃居世界第二大经济体；随后<b>韩国、新加坡、中国台湾与香港借出口导向与电子产业迅速起飞</b>。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>东亚邻邦用二十年跑通了“外向型制造→技术升级”的快车道——<b>这为后来中国沿海开放提供了最直观的近邻样本</b>。</p></div>
+      </article>
+    </div>
+    <div class="wide-row">
+      <div class="wide-card">
+        <div class="col">
+          <div class="col-lbl l">TECH MILESTONE · 1969 全宽合流卡</div>
+          <h4>1969：人类踏上月球，互联网发出第一声啼鸣</h4>
+          <p>1969年7月20日，阿波罗11号登陆月球，阿姆斯特朗迈出“人类一大步”——这是冷战太空竞赛的巅峰，也直接催生了集成电路的大规模商用。</p>
+          <p style="margin-top:10px">仅三个月后（1969年10月29日），美国国防部资助的 <b>ARPANET（阿帕网）</b>在加州大学洛杉矶分校与斯坦福研究所之间发出第一条分组交换信息——当时几乎无人察觉，它比登月更深刻地改写了此后半个世纪的人类日常。</p>
+        </div>
+        <figure>
+          <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid rgba(201,169,98,.35);background:radial-gradient(ellipse at 50% 45%,#282015,#14100b)">
+<text x="320" y="34" text-anchor="middle" fill="#c9a962" font-size="13" letter-spacing="3.5" font-family="serif">1969—1973 · 改变世界的三条暗线</text>
+<line x1="95" y1="115" x2="545" y2="115" stroke="rgba(201,169,98,0.45)" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="95" cy="115" r="7" fill="#6b93b5" stroke="#e8ddc8" stroke-width="1.6"/>
+<text x="95" y="90" text-anchor="middle" fill="#c9a962" font-size="12" font-family="serif" font-weight="bold">1969.07</text>
+<text x="95" y="144" text-anchor="middle" fill="#f0e6cf" font-size="12.5" font-family="serif">阿波罗11号登月</text>
+<text x="95" y="164" text-anchor="middle" fill="#a99a80" font-size="10.5">集成电路商业化加速</text>
+<circle cx="245" cy="115" r="7" fill="#6b93b5" stroke="#e8ddc8" stroke-width="1.6"/>
+<text x="245" y="90" text-anchor="middle" fill="#c9a962" font-size="12" font-family="serif" font-weight="bold">1969.10</text>
+<text x="245" y="144" text-anchor="middle" fill="#f0e6cf" font-size="12.5" font-family="serif">阿帕网首次联网</text>
+<text x="245" y="164" text-anchor="middle" fill="#a99a80" font-size="10.5">现代互联网技术源头</text>
+<circle cx="395" cy="115" r="7" fill="#c0554a" stroke="#e8ddc8" stroke-width="1.6"/>
+<text x="395" y="90" text-anchor="middle" fill="#c9a962" font-size="12" font-family="serif" font-weight="bold">1970.04</text>
+<text x="395" y="144" text-anchor="middle" fill="#f0e6cf" font-size="12.5" font-family="serif">东方红一号升空</text>
+<text x="395" y="164" text-anchor="middle" fill="#a99a80" font-size="10.5">中国迈入航天时代</text>
+<circle cx="545" cy="115" r="7" fill="#c9a962" stroke="#e8ddc8" stroke-width="1.6"/>
+<text x="545" y="90" text-anchor="middle" fill="#c9a962" font-size="12" font-family="serif" font-weight="bold">1971—73</text>
+<text x="545" y="144" text-anchor="middle" fill="#f0e6cf" font-size="12.5" font-family="serif">美元脱钩 / 石油危机</text>
+<text x="545" y="164" text-anchor="middle" fill="#a99a80" font-size="10.5">战后凯恩斯黄金期结束</text>
+<text x="320" y="214" text-anchor="middle" fill="#8f7a4e" font-size="11" letter-spacing="1.2">冷战的军工投入意外孵化了硅谷芯片与互联网，而经济危机倒逼全球格局重洗</text>
+</svg>
+          <figcaption>1969—1973年：太空、网络与国际货币体系的同步转折</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="ch3">
+  <div class="chap-head">
+    <span class="chap-num">叁</span>
+    <div class="chap-txt">
+      <h2>破冰与换挡</h2>
+      <p>1971 — 1984 · 外交破冰、改革开放与个人电脑</p>
+    </div>
+  </div>
+  <div class="tl">
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1971 — 1973</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · CHINA</div>
+        <div class="year">1971 — 1972年</div>
+        <h4>重返联合国与尼克松访华</h4>
+        
+        <p class="desc">1971年10月联合国大会恢复中华人民共和国合法席位；<b>1972年2月美国总统尼克松访华并发表《上海公报》</b>，中美打破二十二年坚冰，随后中日建交，中国重新打开通向西方市场与技术的窗口。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>地缘政治的破冰往往先于经济腾飞——<b>中美和解重绘了冷战大三角，也为六年后的改革开放铺平了外部跑道</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">全球 · ECONOMY</div>
+        <div class="year">1971 — 1973年</div>
+        <h4>布雷顿森林解体与第一次石油危机</h4>
+        
+        <p class="desc">1971年美国宣布美元与黄金脱钩，固定汇率体系瓦解；1973年第四次中东战争引发阿拉伯产油国禁运，<b>油价暴涨四倍，西方陷入长达十年的“滞胀”</b>——传统高耗能重工业开始向海外转移。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>西方陷入滞胀并开始寻找低成本制造基地的同一年代，中国正准备推开国门——<b>历史的时间窗口，恰在此刻咬合</b>。</p></div>
+      </article>
+    </div>
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1978 — 1981</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · CHINA</div>
+        <div class="year">1978 — 1980年</div>
+        <h4>改革开放 · 家庭联产与深圳特区</h4>
+        
+        <p class="desc">1978年12月十一届三中全会确立以经济建设为中心，安徽小岗村拉开农村改革序幕；<b>1980年深圳、珠海、汕头、厦门四大经济特区设立</b>——市场机制与外资引入，激活了十亿人的惊人生产力。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>当中国把“放权让利”写入改革起点时，硅谷车库里的年轻人正在把庞然大物般的计算机塞进个人书桌——<b>两股将在二十年后汇合的浪潮同时起风</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">美国 · 英国</div>
+        <div class="year">1976 — 1981年</div>
+        <h4>个人电脑诞生与新自由主义转向</h4>
+        
+        <p class="desc">1976年苹果创立、1981年 IBM 推出个人电脑（搭载微软 DOS 系统），算力从大机构走向个人；同期<b>撒切尔（1979）与里根（1981）推行减税、私有化与金融放松管制</b>，奠定此后三十年西方经济范式。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>东方的市场化改革与西方的去管制浪潮在1978—1981年几乎同步发生——<b>全球供应链的大重组，从此刻进入倒计时</b>。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="ch4">
+  <div class="chap-head">
+    <span class="chap-num">肆</span>
+    <div class="chap-txt">
+      <h2>铁幕落幕</h2>
+      <p>1989 — 1991 · 冷战终结与万维网诞生</p>
+    </div>
+  </div>
+  <div class="tl">
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1989 — 1991</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · CHINA</div>
+        <div class="year">1990 — 1992年</div>
+        <h4>浦东开发、上交所开市与南方谈话</h4>
+        
+        <p class="desc">1990年浦东开发开放启动、上海与深圳证券交易所相继开业；1992年初邓小平南方谈话确立社会主义市场经济方向——<b>在苏东剧变的寒流中，中国选择以更深度的开放拥抱全球市场</b>。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>面对同一场20世纪末的体制大考，中国与苏联走出了截然相反的路径：<b>渐进增量改革稳住了国家骨架，并接住了下一轮全球化红利</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">全球 · 1991</div>
+        <div class="year">1989 — 1991年</div>
+        <h4>柏林墙倒塌、苏联解体与万维网公开</h4>
+        
+        <p class="desc">1989年柏林墙倒塌，1991年12月苏联解体，持续四十余年的冷战画上句号；就在同年8月，<b>蒂姆·伯纳斯-李将万维网（WWW）向全球公众免费开放</b>——一个无国界的数字新大陆诞生。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>冷战终结打破了地缘围墙，万维网打破了信息围墙——<b>人类历史上前所未有的超级全球化时代，正式鸣枪</b>。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="axial" id="axial">
+  <div class="axial-head">
+    <div class="tag">SPECIAL · 专题</div>
+    <h3>星海与代码</h3>
+    <div class="en">EAST · 航天 · 稻田 · 青蒿 · 核盾 ｜ WEST · 信息论 · DNA · 消费电子 · 万维网</div>
+  </div>
+  <p class="axial-intro">冷战的政治对抗最终退场，但这一代科学家与工程师留下的遗产——火箭、杂交水稻、青蒿素、信息论、双螺旋与万维网——至今仍在养活并连接着全人类。</p>
+  <div class="axial-grid">
+    <div class="person"><div class="who">钱学森</div><div class="life">1911 — 2009 · 中国 · 航天科学家</div><div class="what">归国主持导弹与航天工程，奠基中国现代航天与系统工程体系。</div></div>
+    <div class="person"><div class="who">邓稼先</div><div class="life">1924 — 1986 · 中国 · 核物理学家</div><div class="what">隐姓埋名二十八载，为中国原子弹与氢弹理论设计作出决定性贡献。</div></div>
+    <div class="person"><div class="who">袁隆平</div><div class="life">1930 — 2021 · 中国 · 农学家</div><div class="what">育成籼型杂交水稻（1973），用一粒种子大幅提升了中国与世界的粮食安全上限。</div></div>
+    <div class="person"><div class="who">屠呦呦</div><div class="life">1930 — · 中国 · 药学家</div><div class="what">从古典医籍灵感中提取青蒿素（1972），挽救全球数百万疟疾患者生命，获2015年诺贝尔奖。</div></div>
+    <div class="person"><div class="who">克劳德·香农</div><div class="life">1916 — 2001 · 美国 · 数学家</div><div class="what">《通信的数学理论》（1948）提出“比特（bit）”概念——整个数字信息时代的总设计师。</div></div>
+    <div class="person"><div class="who">罗莎琳德·富兰克林</div><div class="life">1920 — 1958 · 英国 · 生物物理学家</div><div class="what">拍下关键的“51号照片”，为1953年揭示 DNA 双螺旋结构提供决定性实验证据。</div></div>
+    <div class="person"><div class="who">盛田昭夫</div><div class="life">1921 — 1999 · 日本 · 企业家</div><div class="what">索尼联合创始人，推出晶体管收音机与 Walkman——把“日本制造”从廉价标签变成创新符号。</div></div>
+    <div class="person"><div class="who">蒂姆·伯纳斯-李</div><div class="life">1955 — · 英国 · 计算机科学家</div><div class="what">1989年在 CERN 发明万维网（WWW）并无偿公开协议，让互联网真正属于每一个普通人。</div></div>
+  </div>
+</section>
+
+<section class="fun-extras" id="fun-extras">
+  <div class="fun-head">
+    <div class="tag">TIME SYNC &amp; EVERYDAY LIFE</div>
+    <h3>同龄人错位感 · 原来他们活在同一个年代</h3>
+    <p class="sub">打破分科记忆造成的时空错觉：把东方与世界的同代人放进同一张日历</p>
+  </div>
+  <div class="sync-grid">
+    <article class="sync-card"><span class="sync-yr">1969年</span><h4>人类踏上月球那年，北京地铁一期建成试运行</h4><p>1969年7月阿波罗11号登陆月球、10月阿帕网发出第一条信息；就在同年10月1日，中国第一条地铁——北京地铁一期工程建成通车试运行。</p></article>
+    <article class="sync-card"><span class="sync-yr">1978年</span><h4>十一届三中全会同年，邓小平坐上了日本新干线</h4><p>1978年10月邓小平访日，乘坐时速逾200公里的新干线列车感慨“就像推着我们跑一样”；两个月后，十一届三中全会正式拉开改革开放大幕。</p></article>
+    <article class="sync-card"><span class="sync-yr">1990年</span><h4>上海证券交易所鸣锣同年，哈勃望远镜升空</h4><p>1990年4月哈勃太空望远镜飞向轨道、人类第一次清晰凝视深空；同年12月，中断四十余年的证券交易在上海黄浦江畔重新敲响开市锣。</p></article>
+  </div>
+  <div class="life-wrap">
+    <div class="life-title">
+      <div class="tag">ORDINARY PEOPLE</div>
+      <h4>普通人的一天 · 1980年代中国城市家庭 vs 1980年代美日中产家庭</h4>
+    </div>
+    <div class="life-grid">
+      <div class="life-card cn">
+        <div class="life-side">中国 · 市井</div>
+        <div class="life-role">1980年代中国城市职工家庭</div>
+        <ul class="life-list">
+          <li><b>日常</b>家里的“三大件”正从自行车、手表、缝纫机升级为彩电、冰箱、洗衣机；买米买油仍偶尔用粮票，但农贸市场和个体户夜市已热气腾腾。</li>
+          <li><b>钱包</b>月工资几十到上百元，单位分房仍是主流；但深圳特区和乡镇企业里，“万元户”和第一批下海经商者开始改写致富想象。</li>
+          <li><b>消遣</b>全家人围着黑白或彩色电视追《西游记》《射雕英雄传》，年轻人拎着双卡录音机听港台流行歌、跳迪斯科。</li>
+        </ul>
+      </div>
+      <div class="life-card wx">
+        <div class="life-side">世界 · 日常</div>
+        <div class="life-role">1980年代美国 / 日本城市中产家庭</div>
+        <ul class="life-list">
+          <li><b>日常</b>通勤路上戴着索尼 Walkman 听磁带，家里摆着微波炉、录像机与任天堂红白机；超市与郊区购物中心刷信用卡结账已成常态。</li>
+          <li><b>钱包</b>个人电脑（Apple / IBM PC）开始进入家庭书房和办公室；日本经济正处战后黄金顶点，欧美则经历产业外移与金融自由化。</li>
+          <li><b>消遣</b>看 MTV 音乐电视、好莱坞科幻大片（《星球大战》《回到未来》），极客们已经开始用拨号调制解调器逛早期 BBS。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="life-vs"><b>市井对照：</b>1980年代是两代人最鲜明的物质落差与追赶期——<b>一边刚告别短缺、充满“明天会更好”的躁动，一边已步入消费电子与个人电脑的门槛</b>。</div>
+  </div>
+</section>
+
+<section class="summary" id="summary">
+  <h3>总对照 · 铁幕与起飞时代的中国与世界</h3>
+  <p class="sub">六个维度，看清1949—1991年的阵营对峙与暗流涌动</p>
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>维度</th>
+        <th class="c">中国（1949—1991）</th>
+        <th class="w">世界（同期）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>国际格局</td><td>从一边倒、独立自主到中美破冰、重返联合国，融入世界体系</td><td>美苏冷战双极对峙、欧洲一体化起步 → 1991年苏联解体、单极时刻来临</td></tr>
+      <tr><td>治理模式</td><td>高度集中计划体制建起工业底盘 → 1978年后向市场经济渐进转型</td><td>战后福利国家 → 1970年代滞胀后转向新自由主义；苏联体制僵化解体</td></tr>
+      <tr><td>核心产业</td><td>“一五”重工业奠基 → 1980年代乡镇企业、轻工家电与沿海加工贸易起步</td><td>美欧日消费电子、汽车、石化爆发，半导体与软件产业在硅谷成形</td></tr>
+      <tr><td>科技突破</td><td>“两弹一星”、杂交水稻、青蒿素、人工合成结晶牛胰岛素</td><td>DNA双螺旋、人造卫星、阿波罗登月、微处理器、个人电脑与万维网</td></tr>
+      <tr><td>金融贸易</td><td>从计划统购统销到外汇调剂、引进外资、1990年沪深股市重启</td><td>美元脱钩黄金进入信用货币时代，跨国公司与离岸金融迅速扩张</td></tr>
+      <tr><td>社会生活</td><td>基础教育与人均预期寿命大幅跃升，1980年代迎来商品与文化大释放</td><td>电视、汽车、信用卡、流行音乐与电子游戏定义战后中产生活</td></tr>
+    </tbody>
+  </table>
+
+  <div class="insights">
+    <div class="insight"><b>冷战的意外副产品</b><p>美苏军备与太空竞赛耗资巨大，却意外孵化了卫星通信、GPS、集成电路与互联网——现代数字生活的骨架，几乎都带着冷战实验室的胎记。</p></div>
+    <div class="insight"><b>人均寿命的静默奇迹</b><p>1949年中国人口平均预期寿命仅约35岁，到1980年代已跃升至68岁左右；同期全球抗生素、疫苗与杂交育种让世界人口从25亿翻倍至53亿。</p></div>
+    <div class="insight"><b>1978—1981：同步换挡</b><p>中国改革开放、硅谷个人电脑革命、英美放松管制发生在同一个四年窗口——三股力量在二十年后汇合，塑造了整个21世纪初的世界格局。</p></div>
+    <div class="insight"><b>铁幕倒下，网线接通</b><p>1991年苏联解体与万维网公开发生在同一年。地缘铁幕消失的同时，一条看不见的光缆把全人类拉进了同一张桌面。</p></div>
+  </div>
+
+  <div class="next-box" style="margin-top:34px;border:1px solid var(--gold-dim);border-radius:14px;padding:24px 28px;background:linear-gradient(120deg,rgba(201,169,98,.09),rgba(107,147,181,.06))">
+    <div style="font-size:11.5px;letter-spacing:.35em;color:var(--gold-dim);margin-bottom:6px">世界史对照系列 · NEXT</div>
+    <h4 style="font-family:var(--serif);font-size:21px;color:var(--gold);margin-bottom:8px;letter-spacing:.05em">第十一辑 · 全球化与新赛道（1991 — 2025）</h4>
+    <p style="font-size:13.8px;color:var(--ink-dim);line-height:1.8">加入 WTO 与世界工厂崛起、智能手机与移动支付、2008 金融危机、高铁与新能源车、生成式 AI 大模型——三十余年间，所有文明彻底在同一个实时世界里同频竞速。</p>
+  </div>
+</section>
+
+<nav class="ep-pager" aria-label="辑间翻页">
+  <a class="ep-btn prev" href="09-崩塌与重构时间轴.html"><span class="ep-lbl">← 上一辑</span><span class="ep-name">第九辑 · 崩塌与重构（1912—1949）</span></a>
+  <a class="ep-btn home" href="index.html">☰ 返回目录</a>
+  <a class="ep-btn next" href="11-全球化与新赛道时间轴.html"><span class="ep-lbl">下一辑 →</span><span class="ep-name">第十一辑 · 全球化与新赛道（1991—2025）</span></a>
+</nav>
+</main>
+
+<footer>
+  <div class="f1">同一条时间轴上的世界 · 铁幕与起飞</div>
+  <p>史料参考：傅高义《邓小平时代》、文安立《全球冷战》、约翰·刘易斯·加迪斯《冷战》、沃尔特·艾萨克森《创新者》、国家统计局与世界银行公开历史数据等通行成果。</p>
+  <p style="margin-top:14px; color:#5c5343">世界史对照系列 · 第十辑 · 2026年10月 ｜ <a href="09-崩塌与重构时间轴.html" style="color:#8f7a4e">← 第九辑 · 崩塌与重构</a> ｜ <a href="11-全球化与新赛道时间轴.html" style="color:#8f7a4e">第十一辑 · 全球化与新赛道 →</a></p>
+</footer>
+
+<div id="lb"><img alt="" id="lb-img" src=""><div class="cap" id="lb-cap"></div></div>
+
+<script>
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.card,.wide-row').forEach(el => io.observe(el));
+
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+document.querySelectorAll('figure img').forEach(img => {
+  img.addEventListener('click', () => {
+    lbImg.src = img.src;
+    const cap = img.closest('figure').querySelector('figcaption');
+    lbCap.textContent = cap ? cap.textContent : '';
+    lb.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  });
+});
+lb.addEventListener('click', () => { lb.classList.remove('show'); document.body.style.overflow = ''; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { lb.classList.remove('show'); document.body.style.overflow = ''; } });
+</script>
+</body>
+</html>

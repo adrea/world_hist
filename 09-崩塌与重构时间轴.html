@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同一条时间轴 · 崩塌与重构（1912—1949）中国与世界</title>
+<style>
+
+:root{
+  --bg:#14100b; --bg2:#1b1610; --card:#211b13; --card2:#262017;
+  --line:#3b3226; --line2:#4a3f30;
+  --gold:#c9a962; --gold-dim:#8f7a4e; --ink:#e8ddc8; --ink-dim:#a99a80; --ink-faint:#7d715c;
+  --cn:#c0554a; --cn-dim:#8a463e; --wx:#6b93b5; --wx-dim:#4c6e8c;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -5%, rgba(201,169,98,.10), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,255,255,.012) 46px 47px);
+}
+::selection{background:rgba(201,169,98,.35)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ============ HERO ============ */
+.hero{text-align:center;padding:72px 22px 40px;position:relative}
+.hero-badge{
+  display:inline-block;font-size:13px;letter-spacing:.35em;color:var(--gold);
+  border:1px solid var(--gold-dim);padding:6px 18px 6px 22px;border-radius:999px;margin-bottom:26px;
+}
+.series-nav{margin-bottom:18px}
+.series-nav a{color:var(--ink-faint);text-decoration:none;font-size:13px;letter-spacing:.1em;transition:.25s}
+.series-nav a:hover{color:var(--gold)}
+.series-nav .cur{color:var(--gold);font-size:13px;letter-spacing:.1em}
+.series-nav .sep{color:var(--line2);margin:0 10px}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(34px,6vw,58px);font-weight:700;letter-spacing:.06em;
+  background:linear-gradient(180deg,#f2e7cd,#c9a962 85%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero .yrs{
+  font-family:var(--serif);font-size:clamp(20px,3.4vw,30px);color:var(--ink-dim);letter-spacing:.18em;
+  display:block;margin-top:10px;-webkit-text-fill-color:var(--ink-dim);
+}
+.hero-sub{max-width:700px;margin:22px auto 0;color:var(--ink-dim);font-size:15.5px}
+.legend{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:28px;flex-wrap:wrap}
+.lg{font-size:13.5px;padding:5px 14px;border-radius:6px;letter-spacing:.2em;font-weight:600}
+.lg.cn{color:#f0b9b1;background:rgba(192,85,74,.14);border:1px solid rgba(192,85,74,.45)}
+.lg.wx{color:#bcd4e8;background:rgba(107,147,181,.13);border:1px solid rgba(107,147,181,.45)}
+.legend .axis-line{width:70px;height:1px;background:linear-gradient(90deg,var(--cn),var(--gold),var(--wx))}
+.chapters{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
+.chapters a{
+  color:var(--ink-dim);text-decoration:none;font-size:13px;padding:7px 16px;border:1px solid var(--line);
+  border-radius:8px;transition:.25s;letter-spacing:.05em;
+}
+.chapters a:hover{color:var(--gold);border-color:var(--gold-dim);transform:translateY(-1px)}
+.hero-rule{width:100%;max-width:1180px;margin:44px auto 0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim) 30%,var(--gold-dim) 70%,transparent)}
+
+/* ============ 章节 ============ */
+.chapter{padding-top:70px}
+.ch-head{display:flex;align-items:center;gap:20px;margin-bottom:38px}
+.ch-no{
+  font-family:var(--serif);font-size:52px;color:transparent;line-height:1;font-weight:700;
+  -webkit-text-stroke:1.2px var(--gold-dim);flex-shrink:0;
+}
+.ch-head h3{font-family:var(--serif);font-size:29px;letter-spacing:.12em;color:var(--ink)}
+.ch-head .ch-range{color:var(--gold);font-size:13.5px;letter-spacing:.14em;margin-top:3px}
+.ch-head .ch-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);min-width:40px}
+
+/* ============ 双轨时间轴 ============ */
+.tl{position:relative}
+.tl::before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);
+  background:linear-gradient(180deg,var(--cn) 0%,var(--gold) 45%,var(--wx) 100%);opacity:.5;
+}
+.row{display:grid;grid-template-columns:1fr 84px 1fr;align-items:stretch;margin-bottom:34px;position:relative}
+.mid{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+.mid .node{
+  width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);
+  margin-top:34px;box-shadow:0 0 0 4px rgba(201,169,98,.15);
+}
+.mid .yr{
+  font-family:var(--serif);color:var(--ink-faint);font-size:13px;margin-top:10px;white-space:nowrap;
+  writing-mode:vertical-rl;letter-spacing:.12em;
+}
+.card{
+  background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);
+  border-radius:14px;padding:24px 24px 20px;position:relative;
+  opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease,box-shadow .3s;
+}
+.card.in{opacity:1;transform:none}
+.card:hover{box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.row .cell-l{grid-column:1;grid-row:1}
+.row .cell-r{grid-column:3;grid-row:1}
+.card.cn{border-left:3px solid var(--cn)}
+.card.wx{border-right:3px solid var(--wx);text-align:left}
+.card-side{font-size:11.5px;letter-spacing:.3em;font-weight:700;margin-bottom:10px}
+.card.cn .card-side{color:var(--cn)}
+.card.wx .card-side{color:var(--wx)}
+.card .year{
+  font-family:var(--serif);font-size:31px;color:var(--gold);letter-spacing:.03em;line-height:1.15;font-weight:700;
+}
+.card h4{font-family:var(--serif);font-size:19.5px;margin:7px 0 10px;letter-spacing:.04em;color:#f0e6cf}
+.card .desc{font-size:14.5px;color:var(--ink-dim);margin-bottom:16px}
+.card .desc b{color:var(--ink);font-weight:600}
+.card figure{margin:0 0 16px}
+.card figure img{
+  width:100%;display:block;border-radius:9px;border:1px solid rgba(255,255,255,.08);
+  cursor:zoom-in;transition:filter .3s;
+}
+.card figure img:hover{filter:brightness(1.08)}
+.card figcaption{font-size:12px;color:var(--ink-faint);margin-top:7px;letter-spacing:.02em}
+.vs{
+  background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);border-radius:10px;
+  padding:13px 15px 12px;position:relative;margin-top:4px;
+}
+.vs-tag{
+  position:absolute;top:-10px;left:14px;background:linear-gradient(180deg,#d8bc7d,#b3924f);
+  color:#241c0e;font-size:11px;font-weight:700;letter-spacing:.22em;padding:2px 12px;border-radius:4px;
+}
+.vs p{font-size:13.5px;color:#cdbf9e;line-height:1.8}
+.vs p b{color:var(--gold)}
+
+/* 无图引言卡 */
+.quote-card blockquote{
+  font-family:var(--serif);font-size:18px;color:#e6d5ac;line-height:1.9;letter-spacing:.06em;
+  border-left:3px solid var(--gold-dim);padding:6px 0 6px 16px;margin:6px 0 16px;
+}
+.quote-card.wxq blockquote{border-left:none;border-right:3px solid var(--gold-dim);padding:6px 16px 6px 0}
+
+/* 横跨专题卡 */
+.wide-row{grid-column:1/-1;margin-bottom:34px;opacity:0;transform:translateY(26px);transition:.7s}
+.wide-row.in{opacity:1;transform:none}
+.wide-card{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;
+  background:linear-gradient(120deg,rgba(201,169,98,.10),rgba(107,147,181,.07));
+  border:1px solid var(--gold-dim);border-radius:16px;padding:26px 30px;
+}
+.wide-card h4{font-family:var(--serif);font-size:22px;color:var(--gold);letter-spacing:.06em;margin-bottom:10px}
+.wide-card .col p{font-size:14px;color:var(--ink-dim)}
+.wide-card figure{margin:14px 0 0}
+.wide-card img{width:100%;border-radius:9px;border:1px solid rgba(255,255,255,.08);cursor:zoom-in;display:block}
+.wide-card figcaption{font-size:12px;color:var(--ink-faint);margin-top:7px}
+
+/* ============ 专栏 ============ */
+.axial{
+  margin:60px 0 10px;border:1px solid var(--gold-dim);border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(201,169,98,.10),rgba(20,16,11,.6) 55%);
+}
+.axial-head{padding:34px 40px 8px;text-align:center}
+.axial-head .tag{font-size:12px;letter-spacing:.4em;color:var(--gold-dim)}
+.axial-head h3{font-family:var(--serif);font-size:30px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.axial-head .en{color:var(--ink-faint);font-size:13px;letter-spacing:.3em;margin-top:4px}
+.axial-intro{max-width:780px;margin:14px auto 0;padding:0 40px;color:var(--ink-dim);font-size:14.5px;text-align:center}
+.axial-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:28px 40px 30px}
+.axial-grid .person{
+  background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:.25s;
+}
+.axial-grid .person:hover{border-color:var(--gold-dim);transform:translateY(-3px)}
+.person .who{font-family:var(--serif);font-size:16.5px;color:#eee2c6}
+.person .life{font-size:11.5px;color:var(--gold);margin:2px 0 7px;letter-spacing:.04em}
+.person .what{font-size:12.5px;color:var(--ink-dim);line-height:1.65}
+.axial-media{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;padding:0 40px 36px}
+.axial-media figure{margin:0}
+.axial-media img{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.09);cursor:zoom-in;display:block}
+.axial-media figcaption{font-size:12px;color:var(--ink-faint);margin-top:8px}
+.axial-media .note{font-size:14px;color:var(--ink-dim)}
+.axial-media .note b{color:var(--gold)}
+
+/* ============ 对比总表 ============ */
+.summary{padding-top:70px}
+.summary h3{font-family:var(--serif);font-size:29px;letter-spacing:.1em;text-align:center}
+.summary .sub{text-align:center;color:var(--ink-dim);font-size:14px;margin:10px 0 30px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th{
+  background:linear-gradient(180deg,#3a311f,#33291a);padding:13px 16px;text-align:left;
+  font-family:var(--serif);letter-spacing:.12em;font-size:15px;color:var(--gold);
+  border-bottom:1px solid var(--line2);
+}
+.tbl th.c{color:#f0b9b1} .tbl th.w{color:#bcd4e8}
+.tbl td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-dim)}
+.tbl td:first-child{
+  font-family:var(--serif);color:var(--ink);white-space:nowrap;font-weight:600;letter-spacing:.05em;
+}
+.tbl tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.tbl tr:last-child td{border-bottom:none}
+
+/* 洞察卡 */
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.insight{
+  border:1px solid var(--line);border-left:3px solid var(--gold-dim);border-radius:10px;
+  padding:18px 22px;background:var(--bg2);
+}
+.insight b{display:block;font-family:var(--serif);color:var(--gold);font-size:16px;margin-bottom:6px;letter-spacing:.05em}
+.insight p{font-size:13.5px;color:var(--ink-dim)}
+
+/* 下一辑预告 */
+.next{
+  margin:56px auto 0;max-width:860px;border:1px dashed var(--gold-dim);border-radius:16px;
+  padding:30px 36px;text-align:center;
+  background:linear-gradient(120deg,rgba(201,169,98,.08),rgba(107,147,181,.06));
+}
+.next .n-tag{font-size:12px;letter-spacing:.4em;color:var(--gold-dim)}
+.next h4{font-family:var(--serif);font-size:24px;color:var(--gold);letter-spacing:.08em;margin:10px 0 12px}
+.next p{font-size:14px;color:var(--ink-dim);max-width:680px;margin:0 auto}
+
+/* ============ FOOTER ============ */
+footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 22px 44px;text-align:center}
+footer .f1{font-family:var(--serif);color:var(--gold);letter-spacing:.2em;font-size:15px}
+footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px auto 0;line-height:1.9}
+
+/* Lightbox */
+#lb{
+  position:fixed;inset:0;background:rgba(8,6,3,.92);display:none;align-items:center;justify-content:center;
+  z-index:99;cursor:zoom-out;padding:30px;
+}
+#lb.show{display:flex}
+#lb img{max-width:94vw;max-height:92vh;border-radius:8px;box-shadow:0 20px 80px rgba(0,0,0,.8)}
+#lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--ink-dim);font-size:13px}
+
+/* ============ 响应式 ============ */
+@media (max-width:860px){
+  .tl::before{left:20px;transform:none}
+  .row{grid-template-columns:44px 1fr;margin-bottom:26px}
+  .row .cell-l,.row .cell-r{grid-column:2}
+  .row .cell-l{grid-row:1}
+  .row .cell-r{grid-row:2;margin-top:-8px}
+  .mid{grid-column:1;grid-row:1/span 2;flex-direction:row;justify-content:flex-start}
+  .mid .node{margin-top:30px;width:11px;height:11px}
+  .mid .yr{writing-mode:horizontal-tb;font-size:11px;margin:26px 0 0 6px}
+  .axial-grid{grid-template-columns:1fr 1fr;padding:22px 22px 24px}
+  .axial-head{padding:26px 22px 6px}
+  .axial-media{grid-template-columns:1fr;padding:0 22px 28px}
+  .wide-card{grid-template-columns:1fr !important;padding:22px}
+  .insights{grid-template-columns:1fr}
+  .card{padding:20px 18px 18px}
+  .tbl{font-size:12.5px}
+  .tbl td,.tbl th{padding:10px 10px}
+}
+
+/* ============ 彩蛋与人间烟火（方案1+2） ============ */
+.fun-extras{padding-top:64px}
+.fun-head{text-align:center;margin-bottom:26px}
+.fun-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.fun-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.fun-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.sync-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:38px}
+.sync-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-top:2px solid var(--gold-dim);
+  border-radius:14px;padding:20px 20px 18px;transition:.25s;
+}
+.sync-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.38)}
+.sync-yr{
+  display:inline-block;font-family:var(--serif);font-size:12.5px;font-weight:700;
+  color:#241c0e;background:linear-gradient(180deg,#d8bc7d,#b3924f);
+  padding:2px 10px;border-radius:4px;letter-spacing:.08em;margin-bottom:10px;
+}
+.sync-card h4{font-family:var(--serif);font-size:16.5px;color:#f0e6cf;line-height:1.45;margin-bottom:8px;letter-spacing:.03em}
+.sync-card p{font-size:13.5px;color:var(--ink-dim);line-height:1.78}
+.life-wrap{
+  background:linear-gradient(160deg,rgba(201,169,98,.07),rgba(20,16,11,.55) 60%);
+  border:1px solid var(--gold-dim);border-radius:18px;padding:28px 30px 24px;
+}
+.life-title{text-align:center;margin-bottom:20px}
+.life-title .tag{font-size:11.5px;letter-spacing:.35em;color:var(--gold-dim)}
+.life-title h4{font-family:var(--serif);font-size:23px;color:var(--gold);margin-top:6px;letter-spacing:.08em}
+.life-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.life-card{
+  background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+}
+.life-card.cn{border-left:3px solid var(--cn)}
+.life-card.wx{border-right:3px solid var(--wx)}
+.life-side{font-size:11.5px;letter-spacing:.26em;font-weight:700;margin-bottom:6px}
+.life-card.cn .life-side{color:var(--cn)}
+.life-card.wx .life-side{color:var(--wx)}
+.life-role{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:12px}
+.life-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.life-list li{font-size:13.5px;color:var(--ink-dim);line-height:1.75}
+.life-list li b{
+  display:inline-block;font-size:11.5px;color:var(--gold);
+  border:1px solid rgba(201,169,98,.4);border-radius:4px;padding:0 6px;margin-right:7px;font-weight:600;
+}
+.life-vs{
+  margin-top:18px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.life-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .sync-grid,.life-grid{grid-template-columns:1fr}
+  .life-wrap{padding:20px 18px}
+}
+
+/* ============ 辑间翻页导航 ============ */
+.ep-pager{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;
+  margin-top:46px;padding-top:28px;border-top:1px solid var(--line);
+}
+.ep-btn{
+  display:inline-flex;flex-direction:column;gap:3px;text-decoration:none;
+  padding:14px 20px;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  color:var(--ink);transition:.22s;
+}
+.ep-btn:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.38)}
+.ep-btn .ep-lbl{font-size:11px;letter-spacing:.22em;color:var(--ink-faint)}
+.ep-btn .ep-name{font-family:var(--serif);font-size:15.5px;color:#f0e6cf;letter-spacing:.04em}
+.ep-btn.prev{align-items:flex-start;justify-self:start}
+.ep-btn.next{
+  align-items:flex-end;justify-self:end;text-align:right;
+  border-color:var(--gold-dim);
+  background:linear-gradient(160deg,rgba(201,169,98,.16),rgba(33,27,19,.95));
+}
+.ep-btn.next .ep-lbl{color:var(--gold)}
+.ep-btn.next .ep-name{color:var(--gold);font-weight:700}
+.ep-btn.home{
+  align-items:center;justify-self:center;padding:12px 18px;
+  font-family:var(--serif);font-size:13.5px;color:var(--ink-dim);letter-spacing:.12em;
+}
+.ep-btn.home:hover{color:var(--gold)}
+.ep-spacer{display:block}
+@media (max-width:860px){
+  .ep-pager{grid-template-columns:1fr;gap:10px}
+  .ep-btn.prev,.ep-btn.next,.ep-btn.home{width:100%;justify-self:stretch;align-items:center;text-align:center}
+  .ep-spacer{display:none}
+}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">世界史对照系列 · 第九辑</div>
+  <div class="series-nav">
+    <a href="01-春秋世界时间轴.html">← 第一辑 · 春秋</a><span class="sep">|</span>
+    <a href="02-战国世界时间轴.html">← 第二辑 · 战国</a><span class="sep">|</span>
+    <a href="03-秦汉罗马时间轴.html">← 第三辑 · 秦汉与罗马</a><span class="sep">|</span>
+    <a href="04-三国两晋罗马衰亡时间轴.html">← 第四辑 · 黄昏</a><span class="sep">|</span>
+    <a href="05-隋唐阿拉伯拜占庭时间轴.html">← 第五辑 · 黎明</a><span class="sep">|</span>
+    <a href="06-分裂与融汇时间轴.html">← 第六辑 · 融汇</a><span class="sep">|</span>
+    <a href="07-大陆的路口时间轴.html">← 第七辑 · 大陆的路口</a><span class="sep">|</span>
+    <a href="08-明清世界时间轴.html">← 第八辑 · 明清换轨</a><span class="sep">|</span>
+    <span class="cur">第九辑 · 崩塌与重构（1912—1949）</span>
+  </div>
+  <h1>崩塌与重构</h1>
+  <span class="yrs">民国与战火 · 1912 — 1949 ｜ 两次大战 · 大萧条 · 联合国 · 1912 — 1949</span>
+  <p class="hero-sub">左轨中国，右轨全面并轨的现代世界。这三十七年里，十九世纪的旧帝国体系在两次世界大战中彻底碎裂：中国经历了思想启蒙、民族存亡的全面抗战与建国重启；世界经历了大萧条、反法西斯联盟、核时代与电子计算机的诞生——<b>从此没有孤立的东方与西方，所有国家都在同一张全球牌桌上博弈</b>。</p>
+  <div class="legend">
+    <span class="lg cn">中国 · 民国与新生</span>
+    <span class="axis-line"></span>
+    <span class="lg wx">欧美 · 苏联 · 日本 · 全球</span>
+  </div>
+  <nav class="chapters">
+    <a href="#ch1">壹 · 启蒙与震荡</a>
+    <a href="#ch2">贰 · 危机与备战</a>
+    <a href="#ch3">叁 · 全球战场</a>
+    <a href="#ch4">肆 · 铁幕与新生</a>
+    <a href="#axial">乱世的头脑</a>
+    <a href="#fun-extras">彩蛋与人间</a>
+    <a href="#summary">总对照</a>
+  </nav>
+  <div class="hero-rule"></div>
+</header>
+
+<main class="wrap">
+
+<section class="chapter" id="ch1">
+  <div class="chap-head">
+    <span class="chap-num">壹</span>
+    <div class="chap-txt">
+      <h2>启蒙与震荡</h2>
+      <p>1914 — 1921 · 旧世界崩塌，新思潮涌入</p>
+    </div>
+  </div>
+  <div class="tl">
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1915 / 1917</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · CHINA</div>
+        <div class="year">1915年</div>
+        <h4>新文化运动 · 德先生与赛先生</h4>
+        
+        <p class="desc">帝制虽倒，共和却陷于军阀混战与复辟闹剧。陈独秀创办《新青年》，胡适倡白话文，鲁迅发表《狂人日记》——<b>思想界提出“民主”与“科学”两面旗帜</b>，中国现代知识转型正式开闸。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>当中国知识分子在租界印刷机旁呼唤“科学”时，欧洲的科学成果正被投入一战堑壕——<b>同一把现代性双刃剑，东方视之为救亡药方，西方正尝到它的苦果</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">俄国 · 欧洲</div>
+        <div class="year">1917年</div>
+        <h4>俄国十月革命 · 另一种现代道路</h4>
+        
+        <p class="desc">一战拖垮沙俄帝国，二月革命推翻沙皇，<b>1917年11月列宁领导布尔什维克在彼得格勒夺权</b>，建立世界上第一个社会主义政权（1922年成立苏联）——20世纪最深远的意识形态大分裂由此定调。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>“十月革命一声炮响”彻底改变了东亚知识界的参照系——<b>除了英美议会道路，一条全新的计划工业化与革命道路出现在地平线上</b>。</p></div>
+      </article>
+    </div>
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1919</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · CHINA</div>
+        <div class="year">1919年</div>
+        <h4>五四运动 · 现代民族觉醒</h4>
+        
+        <p class="desc">巴黎和会将德国在山东权益转交日本，消息传回引爆<b>1919年5月4日北京学生游行与全国罢工罢市</b>；中国代表最终拒签《凡尔赛和约》。现代政党、学生运动与大众报刊自此走上历史前台。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>巴黎和会原本是欧洲列强分赃的会议，却意外在万里之外点燃了中国现代史的转折点——<b>世界秩序第一次如此直接地左右了东方的街头</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">全球 · VERSAILLES</div>
+        <div class="year">1919年</div>
+        <h4>《凡尔赛和约》与国联成立</h4>
+        
+        <p class="desc">一战结束，奥匈、奥斯曼、德意志、俄罗斯四大帝国解体；《凡尔赛和约》对德国苛以巨额赔款与割地，<b>国际联盟（1920）成立却缺乏实权</b>——法国元帅福煦预言：“这不是和平，这是二十年的休战。”</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>1919年同时埋下了东亚抗争与欧洲复仇的引信——<b>草率拼凑的战后秩序，连一代人的和平都没能守住</b>。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="ch2">
+  <div class="chap-head">
+    <span class="chap-num">贰</span>
+    <div class="chap-txt">
+      <h2>危机与备战</h2>
+      <p>1927 — 1937 · 大萧条冲击波与山雨欲来</p>
+    </div>
+  </div>
+  <div class="tl">
+    <div class="wide-row">
+      <div class="wide-card">
+        <div class="col">
+          <div class="col-lbl l">GLOBAL SHOCK · 1929—1933 全宽合流卡</div>
+          <h4>华尔街大萧条 · 第一次全球经济共振</h4>
+          <p>1929年10月纽约股市崩盘，迅速演变为席卷全球的大萧条：国际贸易额萎缩三分之二，欧美失业潮爆发。为自救，美国推行罗斯福“新政”与凯恩斯式干预，德日则滑向军国主义与法西斯扩张。</p>
+          <p style="margin-top:10px">大萧条同样重击中国：初期因实行银本位一度避开冲击，但<b>1934年美国《购银法案》引发中国白银大规模外流与通缩危机</b>，倒逼国民政府于1935年实行“法币改革”——太平洋彼岸的一项金融法案，直接终结了中国五百年的银本位时代。</p>
+        </div>
+        <figure>
+          <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid rgba(201,169,98,.35);background:radial-gradient(ellipse at 50% 45%,#282015,#14100b)">
+<text x="320" y="34" text-anchor="middle" fill="#c9a962" font-size="13" letter-spacing="3.5" font-family="serif">1929—1935 · 全球经济危机多米诺</text>
+<line x1="95" y1="115" x2="545" y2="115" stroke="rgba(201,169,98,0.45)" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="95" cy="115" r="7" fill="#6b93b5" stroke="#e8ddc8" stroke-width="1.6"/>
+<text x="95" y="90" text-anchor="middle" fill="#c9a962" font-size="12" font-family="serif" font-weight="bold">1929</text>
+<text x="95" y="144" text-anchor="middle" fill="#f0e6cf" font-size="12.5" font-family="serif">华尔街崩盘</text>
+<text x="95" y="164" text-anchor="middle" fill="#a99a80" font-size="10.5">贸易萎缩与失业潮</text>
+<circle cx="245" cy="115" r="7" fill="#6b93b5" stroke="#e8ddc8" stroke-width="1.6"/>
+<text x="245" y="90" text-anchor="middle" fill="#c9a962" font-size="12" font-family="serif" font-weight="bold">1933</text>
+<text x="245" y="144" text-anchor="middle" fill="#f0e6cf" font-size="12.5" font-family="serif">罗斯福新政</text>
+<text x="245" y="164" text-anchor="middle" fill="#a99a80" font-size="10.5">政府干预取代自由放任</text>
+<circle cx="395" cy="115" r="7" fill="#c9a962" stroke="#e8ddc8" stroke-width="1.6"/>
+<text x="395" y="90" text-anchor="middle" fill="#c9a962" font-size="12" font-family="serif" font-weight="bold">1934</text>
+<text x="395" y="144" text-anchor="middle" fill="#f0e6cf" font-size="12.5" font-family="serif">美国购银法案</text>
+<text x="395" y="164" text-anchor="middle" fill="#a99a80" font-size="10.5">中国白银剧烈外流</text>
+<circle cx="545" cy="115" r="7" fill="#c0554a" stroke="#e8ddc8" stroke-width="1.6"/>
+<text x="545" y="90" text-anchor="middle" fill="#c9a962" font-size="12" font-family="serif" font-weight="bold">1935</text>
+<text x="545" y="144" text-anchor="middle" fill="#f0e6cf" font-size="12.5" font-family="serif">中国法币改革</text>
+<text x="545" y="164" text-anchor="middle" fill="#a99a80" font-size="10.5">纸币取代五百年银本位</text>
+<text x="320" y="214" text-anchor="middle" fill="#8f7a4e" font-size="11" letter-spacing="1.2">金融全球化初显威力：纽约与华盛顿的震动，数月内传导至上海钱庄</text>
+</svg>
+          <figcaption>大萧条冲击波与中西方金融制度的连锁重构</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1931 — 1937</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · CHINA</div>
+        <div class="year">1931 — 1937年</div>
+        <h4>九一八事变与“黄金十年”的脆弱基建</h4>
+        
+        <p class="desc">1931年日军发动九一八事变侵占东北；同时关内修建铁路公路、扩建高校与民族工业（1927—1937）。<b>但薄弱的工业起步根本来不及跑赢战争倒计时</b>，1937年7月7日卢沟桥枪声打响全民族抗战。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>中国在1931年就率先迎来了二战的第一声炮火，比欧洲早了整整八年——<b>当英法还在对德国推行绥靖政策时，华北与淞沪已是血肉横飞</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">欧洲 · 苏联</div>
+        <div class="year">1933 — 1939年</div>
+        <h4>纳粹上台、苏联工业化与慕尼黑阴谋</h4>
+        
+        <p class="desc">1933年希特勒出任德国总理并重整军备；同期苏联借两个五年计划（1928—1937）以极高代价跃升为欧洲第一重工业国；<b>1938年英法签订《慕尼黑协定》出卖捷克斯洛伐克</b>，绥靖政策彻底破产。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>1930年代的世界分裂为三种体制实验：自由市场改良（美）、计划重工业（苏）、战争经济（德日）——<b>最终的裁决权交给了钢铁产能</b>。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="ch3">
+  <div class="chap-head">
+    <span class="chap-num">叁</span>
+    <div class="chap-txt">
+      <h2>全球战场</h2>
+      <p>1937 — 1945 · 东西战场彻底合流</p>
+    </div>
+  </div>
+  <div class="tl">
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1937 — 1942</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · CHINA</div>
+        <div class="year">1937 — 1945年</div>
+        <h4>全民族抗战 · 东方主战场</h4>
+        
+        <p class="desc">淞沪、太原、台儿庄、武汉会战以空间换时间，高校与工厂大规模西迁（西南联大在茅草房里培养出大批科学大师）；<b>正面战场与敌后战场牵制日军陆军主力</b>，以三千五百余万军民伤亡支撑起东方反法西斯战线。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>1941年底珍珠港事件后，中国战场正式与太平洋、欧洲战场连成一体——<b>反法西斯同盟让中国首次以“大国”身份坐上国际谈判桌</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">全球 · WWII</div>
+        <div class="year">1939 — 1944年</div>
+        <h4>二战全面爆发 · 斯大林格勒与诺曼底</h4>
+        
+        <p class="desc">1939年德军闪击波兰，1941年苏德战争与珍珠港事件接连爆发；<b>中途岛（1942）、斯大林格勒（1942—43）与诺曼底登陆（1944）</b>逆转战局。雷达、喷气机、密码破译与工业流水线决定了现代战争的胜负。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>二战不仅是一场领土战争，更是一场<b>科研与供应链总动员</b>：谁能造出更多航母、青霉素与密码机，谁就赢得未来。</p></div>
+      </article>
+    </div>
+    <div class="wide-row">
+      <div class="wide-card">
+        <div class="col">
+          <div class="col-lbl l">WATERSHED · 1945 全宽合流卡</div>
+          <h4>1945：核时代、联合国与电子计算机的同一年</h4>
+          <p>1945年5月德国投降，8月美军在广岛、长崎投下原子弹，8月15日日本宣布无条件投降，中国取得抗战胜利并成为联合国安理会常任理事国。布雷顿森林体系（1944）与《联合国宪章》（1945）搭起战后国际秩序骨架。</p>
+          <p style="margin-top:10px">鲜少被同时提及的是：就在同一年底，美国宾夕法尼亚大学完成了世界第一台通用电子计算机 <b>ENIAC</b>（1946年正式公开）。人类在学会用核武器毁灭自己的同一年，也造出了开启信息时代的第一台机器。</p>
+        </div>
+        <figure>
+          <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid rgba(201,169,98,.35);background:radial-gradient(ellipse at 50% 45%,#282015,#14100b)">
+<text x="320" y="34" text-anchor="middle" fill="#c9a962" font-size="13" letter-spacing="3.5" font-family="serif">1945 · 战后世界三大新坐标</text>
+<line x1="120" y1="115" x2="520" y2="115" stroke="rgba(201,169,98,0.45)" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="120" cy="115" r="7" fill="#c0554a" stroke="#e8ddc8" stroke-width="1.6"/>
+<text x="120" y="90" text-anchor="middle" fill="#c9a962" font-size="12" font-family="serif" font-weight="bold">1945.08</text>
+<text x="120" y="144" text-anchor="middle" fill="#f0e6cf" font-size="12.5" font-family="serif">抗战胜利 / 核时代</text>
+<text x="120" y="164" text-anchor="middle" fill="#a99a80" font-size="10.5">二战终结，核威慑登场</text>
+<circle cx="320" cy="115" r="7" fill="#c9a962" stroke="#e8ddc8" stroke-width="1.6"/>
+<text x="320" y="90" text-anchor="middle" fill="#c9a962" font-size="12" font-family="serif" font-weight="bold">1945.10</text>
+<text x="320" y="144" text-anchor="middle" fill="#f0e6cf" font-size="12.5" font-family="serif">联合国成立</text>
+<text x="320" y="164" text-anchor="middle" fill="#a99a80" font-size="10.5">雅尔塔与多边秩序</text>
+<circle cx="520" cy="115" r="7" fill="#6b93b5" stroke="#e8ddc8" stroke-width="1.6"/>
+<text x="520" y="90" text-anchor="middle" fill="#c9a962" font-size="12" font-family="serif" font-weight="bold">1945.12</text>
+<text x="520" y="144" text-anchor="middle" fill="#f0e6cf" font-size="12.5" font-family="serif">ENIAC 建成</text>
+<text x="520" y="164" text-anchor="middle" fill="#a99a80" font-size="10.5">电子计算机时代破晓</text>
+<text x="320" y="214" text-anchor="middle" fill="#8f7a4e" font-size="11" letter-spacing="1.2">旧殖民帝国黄昏已至，核能、多边机制与计算革命共同塑造下半个世纪</text>
+</svg>
+          <figcaption>1945年同步落地的三大现代世界支柱</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="ch4">
+  <div class="chap-head">
+    <span class="chap-num">肆</span>
+    <div class="chap-txt">
+      <h2>铁幕与新生</h2>
+      <p>1947 — 1949 · 两个阵营与新中国的起点</p>
+    </div>
+  </div>
+  <div class="tl">
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1947 — 1949</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · CHINA</div>
+        <div class="year">1949年</div>
+        <h4>中华人民共和国成立 · 百年动荡落幕</h4>
+        
+        <p class="desc">1949年10月1日天安门广场宣告新中国成立——自1840年鸦片战争以来长达百余年的外患、割据与战乱画上句号。<b>一个高度组织化的统一国家，即将在一穷二白的地基上启动重工业化长征</b>。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>1949年新中国成立时，全球去殖民化浪潮正风起云涌（印度1947独立、印尼1949获承认）——<b>延续四百年的西方殖民帝国时代，在十年内迅速退潮</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">欧美 · 苏联</div>
+        <div class="year">1947 — 1949年</div>
+        <h4>马歇尔计划、晶体管与北约成立</h4>
+        
+        <p class="desc">1947年杜鲁门主义与马歇尔计划出台，欧洲被“铁幕”一分为二；1949年北约成立、苏联成功试爆第一颗原子弹，冷战双极格局定型。同期贝尔实验室于<b>1947年底发明晶体管</b>——半导体革命悄然埋下伏笔。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>1949年世界看似被冷战冻结成两大阵营，但晶体管与去殖民化这两股暗流，最终都将冲破铁幕的边界。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="axial" id="axial">
+  <div class="axial-head">
+    <div class="tag">SPECIAL · 专题</div>
+    <h3>乱世的头脑</h3>
+    <div class="en">EAST · 启蒙 · 文学 · 桥梁 · 建筑 ｜ WEST · 相对论 · 宏观经济 · 计算机 · 电影</div>
+  </div>
+  <p class="axial-intro">战火最猛烈的三十七年，恰恰也是现代科学与人文思想集中爆发的年代。当炮火拆毁旧城墙时，八位思想者与工程师正在为下一个世纪铺设精神与技术的地基。</p>
+  <div class="axial-grid">
+    <div class="person"><div class="who">蔡元培</div><div class="life">1868 — 1940 · 中国 · 教育家</div><div class="what">“循思想自由原则，取兼容并包主义”——把北京大学改造成现代学术与新文化策源地。</div></div>
+    <div class="person"><div class="who">鲁迅</div><div class="life">1881 — 1936 · 中国 · 文学家</div><div class="what">《狂人日记》《阿Q正传》——以白话文学解剖国民性，成为现代汉语的精神坐标。</div></div>
+    <div class="person"><div class="who">茅以升</div><div class="life">1896 — 1989 · 中国 · 桥梁专家</div><div class="what">主持建成中国人自主设计的第一座现代化大桥——钱塘江大桥（1937），旋即忍痛炸桥抗敌。</div></div>
+    <div class="person"><div class="who">林徽因</div><div class="life">1904 — 1955 · 中国 · 建筑史家</div><div class="what">与梁思成踏勘古建、测绘佛光寺，把中国建筑史从口传匠艺带入现代学科。</div></div>
+    <div class="person"><div class="who">爱因斯坦</div><div class="life">1879 — 1955 · 德国/美国 · 物理学家</div><div class="what">广义相对论（1915）重写时空与引力观念，奠基现代宇宙学与量子物理。</div></div>
+    <div class="person"><div class="who">凯恩斯</div><div class="life">1883 — 1946 · 英国 · 经济学家</div><div class="what">《就业、利息和货币通论》（1936）——大萧条中改写政府与市场关系的现代宏观经济学之父。</div></div>
+    <div class="person"><div class="who">艾伦·图灵</div><div class="life">1912 — 1954 · 英国 · 数学家</div><div class="what">提出图灵机（1936）、二战破译恩尼格玛密码——现代计算机与人工智能的理论奠基人。</div></div>
+    <div class="person"><div class="who">查理·卓别林</div><div class="life">1889 — 1977 · 英国/美国 · 电影大师</div><div class="what">《摩登时代》《大独裁者》——用默片与黑色幽默记录工业流水线与极权阴影下的普通人。</div></div>
+  </div>
+</section>
+
+<section class="fun-extras" id="fun-extras">
+  <div class="fun-head">
+    <div class="tag">TIME SYNC &amp; EVERYDAY LIFE</div>
+    <h3>同龄人错位感 · 原来他们活在同一个年代</h3>
+    <p class="sub">打破分科记忆造成的时空错觉：把东方与世界的同代人放进同一张日历</p>
+  </div>
+  <div class="sync-grid">
+    <article class="sync-card"><span class="sync-yr">1915年</span><h4>爱因斯坦发表广义相对论同年，《新青年》创刊</h4><p>1915年11月，爱因斯坦在柏林正式提交广义相对论场方程；两个月前（1915年9月），陈独秀在上海创办《青年杂志》（后改名《新青年》），一场改写宇宙观、一场改写中国思想界。</p></article>
+    <article class="sync-card"><span class="sync-yr">1928年</span><h4>弗莱明发现青霉素同年，中央研究院成立</h4><p>1928年伦敦实验室里的青霉菌意外改写了人类抗生素史；同一年，蔡元培出任首任院长的中央研究院在南京成立，中国现代科研建制正式起步。</p></article>
+    <article class="sync-card"><span class="sync-yr">1937年</span><h4>钱塘江大桥通车同年，旧金山金门大桥通车</h4><p>1937年5月美国金门大桥通车；同年9月茅以升主持的钱塘江大桥通车——仅仅89天后，为阻挡日军南下，造桥人亲手炸毁了自己最骄傲的作品。</p></article>
+  </div>
+  <div class="life-wrap">
+    <div class="life-title">
+      <div class="tag">ORDINARY PEOPLE</div>
+      <h4>普通人的一天 · 1930年代上海都市市民 vs 1930年代纽约曼哈顿市民</h4>
+    </div>
+    <div class="life-grid">
+      <div class="life-card cn">
+        <div class="life-side">中国 · 市井</div>
+        <div class="life-role">1930年代上海市民与小职员</div>
+        <ul class="life-list">
+          <li><b>日常</b>清晨买油条豆浆，乘有轨电车上班；南京路四大百货装上了自动扶梯，收音机里飘着周璇的流行歌曲与评弹。</li>
+          <li><b>钱包</b>1935年“法币改革”废两改元，纸币全面取代银元；但1937年战火一开，跑警报与飞涨的米价迅速吞噬了小康生活。</li>
+          <li><b>消遣</b>看胡蝶、阮玲玉主演的有声电影，读《良友》画报与连载小说；弄堂里人人都在打听前线战报。</li>
+        </ul>
+      </div>
+      <div class="life-card wx">
+        <div class="life-side">世界 · 日常</div>
+        <div class="life-role">1930年代纽约普通市民</div>
+        <ul class="life-list">
+          <li><b>日常</b>帝国大厦（1931）刚刷新世界天际线，爵士乐与好莱坞有声片风靡全城——但街角同时排着领取免费面包与热汤的长队。</li>
+          <li><b>钱包</b>大萧条高峰期美国失业率逼近四分之一，罗斯福“新政”推行社会保障号与以工代赈，把无数家庭从破产边缘拉了回来。</li>
+          <li><b>消遣</b>晚饭后全家围坐听炉边谈话广播、花一毛钱去电影院看卓别林与迪士尼动画，在银幕里暂时忘掉经济寒冬。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="life-vs"><b>市井对照：</b>1930年代是无线电广播、摩天楼与有声电影塑造“现代都市人”的第一个十年——<b>无论上海还是纽约，普通人都在摩登生活与时代风暴的夹缝里寻找日常</b>。</div>
+  </div>
+</section>
+
+<section class="summary" id="summary">
+  <h3>总对照 · 崩塌与重构时代的中国与世界</h3>
+  <p class="sub">六个维度，看清1912—1949年的剧烈并轨</p>
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>维度</th>
+        <th class="c">中国（1912—1949）</th>
+        <th class="w">世界（同期）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>国际格局</td><td>从半殖民地边缘经全民族抗战跃升为联合国安理会常任理事国</td><td>欧洲中心体系在两次大战中崩塌，美苏两极格局与联合国成型</td></tr>
+      <tr><td>治理模式</td><td>民国共和试错、军阀割据与战时动员 → 1949年新中国建立</td><td>自由民主危机、苏联计划体制、法西斯破产 → 战后福利国家与阵营对峙</td></tr>
+      <tr><td>核心产业</td><td>轻工业与纺织起步，铁路桥梁艰难铺设，战火重创后待全面重建</td><td>福特流水线、航空、石化与军工产能大爆发，美国成为世界工厂</td></tr>
+      <tr><td>科技突破</td><td>现代高校与科研院所（中研院、西南联大）奠基，第一代科学家归国</td><td>相对论、量子力学、青霉素、雷达、原子能、晶体管与 ENIAC 计算机</td></tr>
+      <tr><td>金融贸易</td><td>1935年法币改革告别银本位，战后恶性通胀直至1949年后稳住币值</td><td>1929大萧条终结金本位，1944布雷顿森林确立美元与国际货币秩序</td></tr>
+      <tr><td>社会生活</td><td>白话文、新式学堂、都市电车电影与战乱流离交织</td><td>无线电广播、有声电影、汽车普及与战时配给制重塑大众文化</td></tr>
+    </tbody>
+  </table>
+
+  <div class="insights">
+    <div class="insight"><b>彻底并轨的三十七年</b><p>从1919巴黎和会到1934美国购银法案，再到1941太平洋战争——中国不再是世界史的旁观者，世界任何一次震动都会在数月内直接传导至中国街头。</p></div>
+    <div class="insight"><b>战争是残酷的加速器</b><p>两次大战带来空前浩劫，却也在十年间催生了青霉素、雷达、喷气机、核能与电子计算机——20世纪下半叶几乎所有核心技术，都诞生于这段暗夜。</p></div>
+    <div class="insight"><b>旧殖民帝国的集体谢幕</b><p>1914年欧洲仍统治着地球大部分陆地；到1949年，英法荷等老牌帝国已无力维持海外殖民地，亚洲与非洲的新兴民族国家陆续登上舞台。</p></div>
+    <div class="insight"><b>工业化成为唯一入场券</b><p>1930—1940年代反复证明：在现代世界，没有重工业与自主科研体系的国家没有安全可言——这直接决定了下一辑各国的发展执念。</p></div>
+  </div>
+
+  <div class="next-box" style="margin-top:34px;border:1px solid var(--gold-dim);border-radius:14px;padding:24px 28px;background:linear-gradient(120deg,rgba(201,169,98,.09),rgba(107,147,181,.06))">
+    <div style="font-size:11.5px;letter-spacing:.35em;color:var(--gold-dim);margin-bottom:6px">世界史对照系列 · NEXT</div>
+    <h4 style="font-family:var(--serif);font-size:21px;color:var(--gold);margin-bottom:8px;letter-spacing:.05em">第十辑 · 铁幕与起飞（1949 — 1991）</h4>
+    <p style="font-size:13.8px;color:var(--ink-dim);line-height:1.8">冷战双极、太空竞赛与“两弹一星”、布雷顿森林解体与石油危机、个人电脑诞生与中国改革开放——四十余年间，世界在核威慑的平衡木上完成了战后最壮阔的工业与信息起飞。</p>
+  </div>
+</section>
+
+<nav class="ep-pager" aria-label="辑间翻页">
+  <a class="ep-btn prev" href="08-明清世界时间轴.html"><span class="ep-lbl">← 上一辑</span><span class="ep-name">第八辑 · 明清换轨（1368—1912）</span></a>
+  <a class="ep-btn home" href="index.html">☰ 返回目录</a>
+  <a class="ep-btn next" href="10-铁幕与起飞时间轴.html"><span class="ep-lbl">下一辑 →</span><span class="ep-name">第十辑 · 铁幕与起飞（1949—1991）</span></a>
+</nav>
+</main>
+
+<footer>
+  <div class="f1">同一条时间轴上的世界 · 崩塌与重构</div>
+  <p>史料参考：霍布斯鲍姆《极端的年代》、费正清《剑桥中华民国史》、安东尼·比弗《第二次世界大战史》、巴里·艾肯格林《资本全球化》、吴国盛《科学的历程》等通行学术著作。</p>
+  <p style="margin-top:14px; color:#5c5343">世界史对照系列 · 第九辑 · 2026年10月 ｜ <a href="08-明清世界时间轴.html" style="color:#8f7a4e">← 第八辑 · 明清换轨</a> ｜ <a href="10-铁幕与起飞时间轴.html" style="color:#8f7a4e">第十辑 · 铁幕与起飞 →</a></p>
+</footer>
+
+<div id="lb"><img alt="" id="lb-img" src=""><div class="cap" id="lb-cap"></div></div>
+
+<script>
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.card,.wide-row').forEach(el => io.observe(el));
+
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+document.querySelectorAll('figure img').forEach(img => {
+  img.addEventListener('click', () => {
+    lbImg.src = img.src;
+    const cap = img.closest('figure').querySelector('figcaption');
+    lbCap.textContent = cap ? cap.textContent : '';
+    lb.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  });
+});
+lb.addEventListener('click', () => { lb.classList.remove('show'); document.body.style.overflow = ''; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { lb.classList.remove('show'); document.body.style.overflow = ''; } });
+</script>
+</body>
+</html>
