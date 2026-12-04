@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同一条时间轴 · 大陆的路口（1099—1368）中国与世界</title>
+<style>
+
+:root{
+  --bg:#14100b; --bg2:#1b1610; --card:#211b13; --card2:#262017;
+  --line:#3b3226; --line2:#4a3f30;
+  --gold:#c9a962; --gold-dim:#8f7a4e; --ink:#e8ddc8; --ink-dim:#a99a80; --ink-faint:#7d715c;
+  --cn:#c0554a; --cn-dim:#8a463e; --wx:#6b93b5; --wx-dim:#4c6e8c;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -5%, rgba(201,169,98,.10), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,255,255,.012) 46px 47px);
+}
+::selection{background:rgba(201,169,98,.35)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ============ HERO ============ */
+.hero{text-align:center;padding:72px 22px 40px;position:relative}
+.hero-badge{
+  display:inline-block;font-size:13px;letter-spacing:.35em;color:var(--gold);
+  border:1px solid var(--gold-dim);padding:6px 18px 6px 22px;border-radius:999px;margin-bottom:26px;
+}
+.series-nav{margin-bottom:18px}
+.series-nav a{color:var(--ink-faint);text-decoration:none;font-size:13px;letter-spacing:.1em;transition:.25s}
+.series-nav a:hover{color:var(--gold)}
+.series-nav .cur{color:var(--gold);font-size:13px;letter-spacing:.1em}
+.series-nav .sep{color:var(--line2);margin:0 10px}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(34px,6vw,58px);font-weight:700;letter-spacing:.06em;
+  background:linear-gradient(180deg,#f2e7cd,#c9a962 85%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero .yrs{
+  font-family:var(--serif);font-size:clamp(20px,3.4vw,30px);color:var(--ink-dim);letter-spacing:.18em;
+  display:block;margin-top:10px;-webkit-text-fill-color:var(--ink-dim);
+}
+.hero-sub{max-width:700px;margin:22px auto 0;color:var(--ink-dim);font-size:15.5px}
+.legend{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:28px;flex-wrap:wrap}
+.lg{font-size:13.5px;padding:5px 14px;border-radius:6px;letter-spacing:.2em;font-weight:600}
+.lg.cn{color:#f0b9b1;background:rgba(192,85,74,.14);border:1px solid rgba(192,85,74,.45)}
+.lg.wx{color:#bcd4e8;background:rgba(107,147,181,.13);border:1px solid rgba(107,147,181,.45)}
+.legend .axis-line{width:70px;height:1px;background:linear-gradient(90deg,var(--cn),var(--gold),var(--wx))}
+.chapters{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
+.chapters a{
+  color:var(--ink-dim);text-decoration:none;font-size:13px;padding:7px 16px;border:1px solid var(--line);
+  border-radius:8px;transition:.25s;letter-spacing:.05em;
+}
+.chapters a:hover{color:var(--gold);border-color:var(--gold-dim);transform:translateY(-1px)}
+.hero-rule{width:100%;max-width:1180px;margin:44px auto 0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-dim) 30%,var(--gold-dim) 70%,transparent)}
+
+/* ============ 章节 ============ */
+.chapter{padding-top:70px}
+.ch-head{display:flex;align-items:center;gap:20px;margin-bottom:38px}
+.ch-no{
+  font-family:var(--serif);font-size:52px;color:transparent;line-height:1;font-weight:700;
+  -webkit-text-stroke:1.2px var(--gold-dim);flex-shrink:0;
+}
+.ch-head h3{font-family:var(--serif);font-size:29px;letter-spacing:.12em;color:var(--ink)}
+.ch-head .ch-range{color:var(--gold);font-size:13.5px;letter-spacing:.14em;margin-top:3px}
+.ch-head .ch-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);min-width:40px}
+
+/* ============ 双轨时间轴 ============ */
+.tl{position:relative}
+.tl::before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);
+  background:linear-gradient(180deg,var(--cn) 0%,var(--gold) 45%,var(--wx) 100%);opacity:.5;
+}
+.row{display:grid;grid-template-columns:1fr 84px 1fr;align-items:stretch;margin-bottom:34px;position:relative}
+.mid{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+.mid .node{
+  width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);
+  margin-top:34px;box-shadow:0 0 0 4px rgba(201,169,98,.15);
+}
+.mid .yr{
+  font-family:var(--serif);color:var(--ink-faint);font-size:13px;margin-top:10px;white-space:nowrap;
+  writing-mode:vertical-rl;letter-spacing:.12em;
+}
+.card{
+  background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);
+  border-radius:14px;padding:24px 24px 20px;position:relative;
+  opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease,box-shadow .3s;
+}
+.card.in{opacity:1;transform:none}
+.card:hover{box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.row .cell-l{grid-column:1;grid-row:1}
+.row .cell-r{grid-column:3;grid-row:1}
+.card.cn{border-left:3px solid var(--cn)}
+.card.wx{border-right:3px solid var(--wx);text-align:left}
+.card-side{font-size:11.5px;letter-spacing:.3em;font-weight:700;margin-bottom:10px}
+.card.cn .card-side{color:var(--cn)}
+.card.wx .card-side{color:var(--wx)}
+.card .year{
+  font-family:var(--serif);font-size:31px;color:var(--gold);letter-spacing:.03em;line-height:1.15;font-weight:700;
+}
+.card h4{font-family:var(--serif);font-size:19.5px;margin:7px 0 10px;letter-spacing:.04em;color:#f0e6cf}
+.card .desc{font-size:14.5px;color:var(--ink-dim);margin-bottom:16px}
+.card .desc b{color:var(--ink);font-weight:600}
+.card figure{margin:0 0 16px}
+.card figure img{
+  width:100%;display:block;border-radius:9px;border:1px solid rgba(255,255,255,.08);
+  cursor:zoom-in;transition:filter .3s;
+}
+.card figure img:hover{filter:brightness(1.08)}
+.card figcaption{font-size:12px;color:var(--ink-faint);margin-top:7px;letter-spacing:.02em}
+.vs{
+  background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);border-radius:10px;
+  padding:13px 15px 12px;position:relative;margin-top:4px;
+}
+.vs-tag{
+  position:absolute;top:-10px;left:14px;background:linear-gradient(180deg,#d8bc7d,#b3924f);
+  color:#241c0e;font-size:11px;font-weight:700;letter-spacing:.22em;padding:2px 12px;border-radius:4px;
+}
+.vs p{font-size:13.5px;color:#cdbf9e;line-height:1.8}
+.vs p b{color:var(--gold)}
+
+/* 无图引言卡 */
+.quote-card blockquote{
+  font-family:var(--serif);font-size:18px;color:#e6d5ac;line-height:1.9;letter-spacing:.06em;
+  border-left:3px solid var(--gold-dim);padding:6px 0 6px 16px;margin:6px 0 16px;
+}
+.quote-card.wxq blockquote{border-left:none;border-right:3px solid var(--gold-dim);padding:6px 16px 6px 0}
+
+/* 横跨专题卡 */
+.wide-row{grid-column:1/-1;margin-bottom:34px;opacity:0;transform:translateY(26px);transition:.7s}
+.wide-row.in{opacity:1;transform:none}
+.wide-card{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;
+  background:linear-gradient(120deg,rgba(201,169,98,.10),rgba(107,147,181,.07));
+  border:1px solid var(--gold-dim);border-radius:16px;padding:26px 30px;
+}
+.wide-card h4{font-family:var(--serif);font-size:22px;color:var(--gold);letter-spacing:.06em;margin-bottom:10px}
+.wide-card .col p{font-size:14px;color:var(--ink-dim)}
+.wide-card figure{margin:14px 0 0}
+.wide-card img{width:100%;border-radius:9px;border:1px solid rgba(255,255,255,.08);cursor:zoom-in;display:block}
+.wide-card figcaption{font-size:12px;color:var(--ink-faint);margin-top:7px}
+
+/* ============ 专栏 ============ */
+.axial{
+  margin:60px 0 10px;border:1px solid var(--gold-dim);border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(201,169,98,.10),rgba(20,16,11,.6) 55%);
+}
+.axial-head{padding:34px 40px 8px;text-align:center}
+.axial-head .tag{font-size:12px;letter-spacing:.4em;color:var(--gold-dim)}
+.axial-head h3{font-family:var(--serif);font-size:30px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.axial-head .en{color:var(--ink-faint);font-size:13px;letter-spacing:.3em;margin-top:4px}
+.axial-intro{max-width:780px;margin:14px auto 0;padding:0 40px;color:var(--ink-dim);font-size:14.5px;text-align:center}
+.axial-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:28px 40px 30px}
+.axial-grid .person{
+  background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:.25s;
+}
+.axial-grid .person:hover{border-color:var(--gold-dim);transform:translateY(-3px)}
+.person .who{font-family:var(--serif);font-size:16.5px;color:#eee2c6}
+.person .life{font-size:11.5px;color:var(--gold);margin:2px 0 7px;letter-spacing:.04em}
+.person .what{font-size:12.5px;color:var(--ink-dim);line-height:1.65}
+.axial-media{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;padding:0 40px 36px}
+.axial-media figure{margin:0}
+.axial-media img{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.09);cursor:zoom-in;display:block}
+.axial-media figcaption{font-size:12px;color:var(--ink-faint);margin-top:8px}
+.axial-media .note{font-size:14px;color:var(--ink-dim)}
+.axial-media .note b{color:var(--gold)}
+
+/* ============ 对比总表 ============ */
+.summary{padding-top:70px}
+.summary h3{font-family:var(--serif);font-size:29px;letter-spacing:.1em;text-align:center}
+.summary .sub{text-align:center;color:var(--ink-dim);font-size:14px;margin:10px 0 30px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th{
+  background:linear-gradient(180deg,#3a311f,#33291a);padding:13px 16px;text-align:left;
+  font-family:var(--serif);letter-spacing:.12em;font-size:15px;color:var(--gold);
+  border-bottom:1px solid var(--line2);
+}
+.tbl th.c{color:#f0b9b1} .tbl th.w{color:#bcd4e8}
+.tbl td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-dim)}
+.tbl td:first-child{
+  font-family:var(--serif);color:var(--ink);white-space:nowrap;font-weight:600;letter-spacing:.05em;
+}
+.tbl tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.tbl tr:last-child td{border-bottom:none}
+
+/* 洞察卡 */
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.insight{
+  border:1px solid var(--line);border-left:3px solid var(--gold-dim);border-radius:10px;
+  padding:18px 22px;background:var(--bg2);
+}
+.insight b{display:block;font-family:var(--serif);color:var(--gold);font-size:16px;margin-bottom:6px;letter-spacing:.05em}
+.insight p{font-size:13.5px;color:var(--ink-dim)}
+
+/* 下一辑预告 */
+.next{
+  margin:56px auto 0;max-width:860px;border:1px dashed var(--gold-dim);border-radius:16px;
+  padding:30px 36px;text-align:center;
+  background:linear-gradient(120deg,rgba(201,169,98,.08),rgba(107,147,181,.06));
+}
+.next .n-tag{font-size:12px;letter-spacing:.4em;color:var(--gold-dim)}
+.next h4{font-family:var(--serif);font-size:24px;color:var(--gold);letter-spacing:.08em;margin:10px 0 12px}
+.next p{font-size:14px;color:var(--ink-dim);max-width:680px;margin:0 auto}
+
+/* ============ FOOTER ============ */
+footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 22px 44px;text-align:center}
+footer .f1{font-family:var(--serif);color:var(--gold);letter-spacing:.2em;font-size:15px}
+footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px auto 0;line-height:1.9}
+
+/* Lightbox */
+#lb{
+  position:fixed;inset:0;background:rgba(8,6,3,.92);display:none;align-items:center;justify-content:center;
+  z-index:99;cursor:zoom-out;padding:30px;
+}
+#lb.show{display:flex}
+#lb img{max-width:94vw;max-height:92vh;border-radius:8px;box-shadow:0 20px 80px rgba(0,0,0,.8)}
+#lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--ink-dim);font-size:13px}
+
+/* ============ 响应式 ============ */
+@media (max-width:860px){
+  .tl::before{left:20px;transform:none}
+  .row{grid-template-columns:44px 1fr;margin-bottom:26px}
+  .row .cell-l,.row .cell-r{grid-column:2}
+  .row .cell-l{grid-row:1}
+  .row .cell-r{grid-row:2;margin-top:-8px}
+  .mid{grid-column:1;grid-row:1/span 2;flex-direction:row;justify-content:flex-start}
+  .mid .node{margin-top:30px;width:11px;height:11px}
+  .mid .yr{writing-mode:horizontal-tb;font-size:11px;margin:26px 0 0 6px}
+  .axial-grid{grid-template-columns:1fr 1fr;padding:22px 22px 24px}
+  .axial-head{padding:26px 22px 6px}
+  .axial-media{grid-template-columns:1fr;padding:0 22px 28px}
+  .wide-card{grid-template-columns:1fr !important;padding:22px}
+  .insights{grid-template-columns:1fr}
+  .card{padding:20px 18px 18px}
+  .tbl{font-size:12.5px}
+  .tbl td,.tbl th{padding:10px 10px}
+}
+
+/* ============ 彩蛋与人间烟火（方案1+2） ============ */
+.fun-extras{padding-top:64px}
+.fun-head{text-align:center;margin-bottom:26px}
+.fun-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.fun-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.fun-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.sync-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:38px}
+.sync-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-top:2px solid var(--gold-dim);
+  border-radius:14px;padding:20px 20px 18px;transition:.25s;
+}
+.sync-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.38)}
+.sync-yr{
+  display:inline-block;font-family:var(--serif);font-size:12.5px;font-weight:700;
+  color:#241c0e;background:linear-gradient(180deg,#d8bc7d,#b3924f);
+  padding:2px 10px;border-radius:4px;letter-spacing:.08em;margin-bottom:10px;
+}
+.sync-card h4{font-family:var(--serif);font-size:16.5px;color:#f0e6cf;line-height:1.45;margin-bottom:8px;letter-spacing:.03em}
+.sync-card p{font-size:13.5px;color:var(--ink-dim);line-height:1.78}
+.life-wrap{
+  background:linear-gradient(160deg,rgba(201,169,98,.07),rgba(20,16,11,.55) 60%);
+  border:1px solid var(--gold-dim);border-radius:18px;padding:28px 30px 24px;
+}
+.life-title{text-align:center;margin-bottom:20px}
+.life-title .tag{font-size:11.5px;letter-spacing:.35em;color:var(--gold-dim)}
+.life-title h4{font-family:var(--serif);font-size:23px;color:var(--gold);margin-top:6px;letter-spacing:.08em}
+.life-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.life-card{
+  background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+}
+.life-card.cn{border-left:3px solid var(--cn)}
+.life-card.wx{border-right:3px solid var(--wx)}
+.life-side{font-size:11.5px;letter-spacing:.26em;font-weight:700;margin-bottom:6px}
+.life-card.cn .life-side{color:var(--cn)}
+.life-card.wx .life-side{color:var(--wx)}
+.life-role{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:12px}
+.life-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.life-list li{font-size:13.5px;color:var(--ink-dim);line-height:1.75}
+.life-list li b{
+  display:inline-block;font-size:11.5px;color:var(--gold);
+  border:1px solid rgba(201,169,98,.4);border-radius:4px;padding:0 6px;margin-right:7px;font-weight:600;
+}
+.life-vs{
+  margin-top:18px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.life-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .sync-grid,.life-grid{grid-template-columns:1fr}
+  .life-wrap{padding:20px 18px}
+}
+
+/* ============ 辑间翻页导航 ============ */
+.ep-pager{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;
+  margin-top:46px;padding-top:28px;border-top:1px solid var(--line);
+}
+.ep-btn{
+  display:inline-flex;flex-direction:column;gap:3px;text-decoration:none;
+  padding:14px 20px;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  color:var(--ink);transition:.22s;
+}
+.ep-btn:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.38)}
+.ep-btn .ep-lbl{font-size:11px;letter-spacing:.22em;color:var(--ink-faint)}
+.ep-btn .ep-name{font-family:var(--serif);font-size:15.5px;color:#f0e6cf;letter-spacing:.04em}
+.ep-btn.prev{align-items:flex-start;justify-self:start}
+.ep-btn.next{
+  align-items:flex-end;justify-self:end;text-align:right;
+  border-color:var(--gold-dim);
+  background:linear-gradient(160deg,rgba(201,169,98,.16),rgba(33,27,19,.95));
+}
+.ep-btn.next .ep-lbl{color:var(--gold)}
+.ep-btn.next .ep-name{color:var(--gold);font-weight:700}
+.ep-btn.home{
+  align-items:center;justify-self:center;padding:12px 18px;
+  font-family:var(--serif);font-size:13.5px;color:var(--ink-dim);letter-spacing:.12em;
+}
+.ep-btn.home:hover{color:var(--gold)}
+.ep-spacer{display:block}
+@media (max-width:860px){
+  .ep-pager{grid-template-columns:1fr;gap:10px}
+  .ep-btn.prev,.ep-btn.next,.ep-btn.home{width:100%;justify-self:stretch;align-items:center;text-align:center}
+  .ep-spacer{display:none}
+}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-badge">世界史对照系列 · 第七辑</div>
+  <div class="series-nav">
+    <a href="03-春秋世界时间轴.html">← 第一辑 · 春秋</a><span class="sep">|</span>
+    <a href="01-战国世界时间轴.html">← 第二辑 · 战国</a><span class="sep">|</span>
+    <a href="02-秦汉罗马时间轴.html">← 第三辑 · 秦汉与罗马</a><span class="sep">|</span>
+    <a href="05-三国两晋罗马衰亡时间轴.html">← 第四辑 · 黄昏</a><span class="sep">|</span>
+    <a href="06-隋唐阿拉伯拜占庭时间轴.html">← 第五辑 · 黎明</a><span class="sep">|</span>
+    <a href="08-分裂与融汇时间轴.html">← 第六辑 · 融汇</a><span class="sep">|</span>
+    <span class="cur">第七辑 · 大陆的路口（1099—1368）</span>
+  </div>
+  <h1>大陆的路口</h1>
+  <span class="yrs">南宋 · 金 · 蒙古 · 元 · 1099 — 1368 ｜ 十字军 · 宪章 · 黑死病 · 1099 — 1368</span>
+  <p class="hero-sub">左轨中国，右轨伊斯兰世界与中世纪欧洲。这两百六十九年里，欧亚大陆第一次被草原铁骑彻底打通：一边是靖康南渡、岳飞悲歌、行省定型与泉州商舶，一边是萨拉丁收复圣城、英国《大宪章》、马可·波罗东行与黑死病撕裂旧世界——<b>毁灭与贯通在同一条驿道上并行，世界史真正进入“大陆相连”的前夜</b>。</p>
+  <div class="legend">
+    <span class="lg cn">中国 · 宋金元</span>
+    <span class="axis-line"></span>
+    <span class="lg wx">伊斯兰 · 欧洲 · 蒙古西翼</span>
+  </div>
+  <nav class="chapters">
+    <a href="#ch1">壹 · 南渡与圣战</a>
+    <a href="#ch2">贰 · 宪章与铁蹄</a>
+    <a href="#ch3">叁 · 治世与行旅</a>
+    <a href="#ch4">肆 · 瘟疫与换代</a>
+    <a href="#axial">星辰与行者</a>
+    <a href="#fun-extras">彩蛋与人间</a>
+    <a href="#summary">总对照</a>
+  </nav>
+  <div class="hero-rule"></div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ 壹 · 南渡与圣战 ============ -->
+<section class="chapter" id="ch1">
+  <div class="chap-head">
+    <span class="chap-num">壹</span>
+    <div class="chap-txt">
+      <h2>南渡与圣战</h2>
+      <p>1115 — 1206 · 铁骑南下，圣城易手与草原风暴的前夜</p>
+    </div>
+  </div>
+  <div class="tl">
+
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1127</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · CHINA</div>
+        <div class="year">1127年</div>
+        <h4>靖康之变 · 南宋偏安</h4>
+        <p class="desc">女真金朝（1115年完颜阿骨打建国）灭辽后挥师南下，<b>1127年攻陷汴京、掳徽钦二帝北去</b>；康王赵构在应天府即位，后定都临安（杭州）。黄河以北归金，江南迎来繁华却紧绷的南宋时代——经济与文化重心彻底南移。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>靖康南渡时，十字军在耶路撒冷立足未满三十年——<b>欧亚东西两端，边疆军事力量与旧文明核心的拉锯同时白热化</b>：北方女真南压中原，西亚穆斯林正酝酿对十字军的反击。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">西亚 · 欧洲 · LEVANT</div>
+        <div class="year">1144 — 1149年</div>
+        <h4>埃德萨陷落与第二次十字军</h4>
+        <p class="desc">摩苏尔总督赞吉攻占首个十字军国家埃德萨（1144），欧洲震动；<b>法王路易七世与德王康拉德三世亲率第二次十字军东征</b>，却在围攻大马士革时惨败而归——圣战狂热第一次撞上西亚联合防线的铁壁。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>1141年宋金刚订《绍兴和议》，数年后欧洲两大君主也在大马士革城下无功而返——<b>12世纪中叶，东西方都发现“收复失地”远比口号沉重</b>。</p></div>
+      </article>
+    </div>
+
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1142 / 1187</span></div>
+      <article class="card cn quote-card cell-l">
+        <div class="card-side">中国 · CHINA</div>
+        <div class="year">1140 — 1142年</div>
+        <h4>郾城大捷与绍兴和议</h4>
+        <blockquote>「三十功名尘与土，八千里路云和月。」</blockquote>
+        <p class="desc">岳飞率岳家军在郾城、颍昌大破金军精锐；高宗与秦桧力主议和，<b>1141年订《绍兴和议》</b>（以淮水—大散关为界，宋向金称臣纳岁币），1142年初岳飞以“莫须有”遇害。南北均势由此定格逾八十年，江南商业与理学在和平缝隙中走向极盛。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>南宋以岁币与割地换来偏安，西亚的战火却越烧越旺——<b>同一世纪末，一位库尔德统帅将用宽容与武功重绘地中海东岸</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">阿尤布王朝 · SALADIN</div>
+        <div class="year">1187年</div>
+        <h4>哈丁战役 · 萨拉丁收复耶路撒冷</h4>
+        <p class="desc">阿尤布苏丹萨拉丁在哈丁之战全歼耶路撒冷王国主力，随即收复圣城——与1099年十字军屠城截然不同，<b>萨拉丁允许基督徒赎身离去、保护圣墓教堂</b>，赢得对手敬重；此战引发第三次十字军（狮心王理查东征，1189—1192）。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>萨拉丁收复圣城时，南宋正处孝宗“乾淳之治”尾声，朱熹正在闽北书院著述讲学——<b>西亚在打骑士与圣战，江南在打理学与科举的笔墨战</b>。</p></div>
+      </article>
+    </div>
+
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1204 / 1206</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">蒙古 · MONGOL</div>
+        <div class="year">1206年</div>
+        <h4>铁木真称成吉思汗 · 草原风暴成型</h4>
+        <p class="desc">铁木真统一蒙古高原诸部，在斡难河源召开忽里台大会，尊号<b>“成吉思汗”</b>，建立大蒙古国；推行千户制、怯薛亲军与《大扎撒》法典——一台纪律严明、机动无双的欧亚征服机器就此启动。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>两年前（1204）第四次十字军刚洗劫了君士坦丁堡——<b>拜占庭残破、伊斯兰分裂、东亚宋金夏三足鼎立：欧亚农耕带恰在最碎片化的一刻，迎来了史上最强的草原帝国</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">拜占庭 · 拉丁西方</div>
+        <div class="year">1204年</div>
+        <h4>第四次十字军 · 洗劫君士坦丁堡</h4>
+        <p class="desc">威尼斯总督丹多洛借船费债务将十字军引向基督教同胞君士坦丁堡：<b>1204年4月城破，三天大劫掠毁掉无数古典珍宝</b>，建立短命的拉丁帝国（1204—1261）。千年拜占庭元气尽失，东西教会裂痕再难弥合。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>1204年基督徒洗劫了“新罗马”，1206年铁木真在斡难河升起九斿白纛——<b>旧帝国自毁长城的同时，重绘整个欧亚地图的新力量已经上马</b>。</p></div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 贰 · 宪章与铁蹄 ============ -->
+<section class="chapter" id="ch2">
+  <div class="chap-head">
+    <span class="chap-num">贰</span>
+    <div class="chap-txt">
+      <h2>宪章与铁蹄</h2>
+      <p>1215 — 1260 · 王权受限的羊皮纸，与横扫大陆的蒙古铁骑</p>
+    </div>
+  </div>
+  <div class="tl">
+
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1215</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · 金 / 蒙古</div>
+        <div class="year">1215年</div>
+        <h4>蒙古攻陷金中都 · 西征前夜</h4>
+        <p class="desc">成吉思汗大军攻破金朝中都（今北京），金宣宗此前已仓皇迁都汴京；<b>蒙古人由此吸纳大量汉地工匠与攻城火器技术</b>，随即因花剌子模杀害商队，于1219年发动第一次西征，席卷中亚河中地区。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>同一年（1215），英格兰泰晤士河畔的草地上，贵族正逼着国王在羊皮纸上盖章——<b>东方在经历草原铁骑改朝换代，西欧边缘的一座海岛却在给王权套上笼头</b>。</p></div>
+      </article>
+      <article class="card wx quote-card cell-r">
+        <div class="card-side">英格兰 · MAGNA CARTA</div>
+        <div class="year">1215年</div>
+        <h4>《大宪章》 · 王在法下</h4>
+        <blockquote>「任何自由人，如未经其同级贵族之依法裁判，或经国法判决，皆不得被逮捕、监禁或剥夺财产。」</blockquote>
+        <p class="desc">英王约翰因战败与横征暴敛，被迫在兰尼米德签署<b>《大宪章》</b>，确立征税须经贵族会议同意、王权受法律约束的原则——最初只是封建贵族的维权契约，日后却演化为现代议会与宪政传统的源头。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>1215年是世界史最戏剧性的“同年”之一：<b>北京城下烽火漫天，伦敦郊外写下限权条文</b>——两条政治文明曲线在同一天里越走越远。</p></div>
+      </article>
+    </div>
+
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1234 / 1241</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · 南宋 / 蒙古</div>
+        <div class="year">1234年</div>
+        <h4>蒙宋灭金 · 唇亡齿寒</h4>
+        <p class="desc">蒙古联宋攻破蔡州，金哀宗自缢，立国120年的金朝灭亡；次年（1235）蒙宋全面开战。<b>南宋凭借长江水师、火药武器与川蜀山城防线（襄阳、钓鱼城）</b>，硬生生拖住世界第一军事机器长达四十余年。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>蒙古在东亚被南宋城池与水网死死缠住，拔都率领的西征大军却在东欧平原如入无人之境——<b>同一支帝国军团，在东西两翼遇到了完全不同的地形与韧性</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">东欧 · MONGOLIA</div>
+        <div class="year">1237 — 1242年</div>
+        <h4>长子西征 · 钦察汗国与欧洲震荡</h4>
+        <p class="desc">拔都与速不台率军西征：攻灭基辅罗斯诸公国（1237—1240），<b>1241年两天之内连破波兰-日耳曼联军（莱格尼察）与匈牙利主力（蒂萨河）</b>，兵锋直抵多瑙河与亚得里亚海；因窝阔台汗逝世撤军，留建金帐（钦察）汗国。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>蒙古西征把罗斯与西欧隔开两百余年，也逼得教皇与法王紧急遣使东赴哈拉和林——<b>欧洲人第一次真正睁开眼睛，认真打量遥远的东方</b>。</p></div>
+      </article>
+    </div>
+
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1258 / 1259</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · 南宋</div>
+        <div class="year">1259年</div>
+        <h4>钓鱼城之战 · 改写欧亚走势的孤城</h4>
+        <p class="desc">蒙古大汗蒙哥亲率大军入川，猛攻合州钓鱼城五个月不下，<b>7月蒙哥在城下病逝（一说中炮伤重而亡）</b>。忽必烈与阿里不哥随即爆发汗位内战，统一的大蒙古国实质分裂为元朝与四大汗国。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>四川嘉陵江畔一座小城的坚守，意外按下了蒙古全球扩张的暂停键——<b>远在叙利亚的旭烈兀主力闻讯东撤，地中海东岸的命运就此改写</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">伊斯兰世界 · BAGHDAD</div>
+        <div class="year">1258 — 1260年</div>
+        <h4>巴格达陷落与阿音扎鲁特</h4>
+        <p class="desc">旭烈兀率军攻陷巴格达（1258），处死末代阿拔斯哈里发，智慧宫藏书付之一炬，延续五百年的阿拔斯王朝落幕；但<b>1260年埃及马木鲁克在阿音扎鲁特击败蒙古留守军</b>——草原浪潮就此止步于地中海东岸。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>巴格达毁灭终结了阿拉伯黄金时代，伊儿汗国却把中国天文学家、画家与纸币概念带进了波斯——<b>毁灭之后，欧亚内部的文化对流达到前所未有的烈度</b>。</p></div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 叁 · 治世与行旅 ============ -->
+<section class="chapter" id="ch3">
+  <div class="chap-head">
+    <span class="chap-num">叁</span>
+    <div class="chap-txt">
+      <h2>治世与行旅</h2>
+      <p>1271 — 1325 · 大元气象、欧亚直通车与市民文学的苏醒</p>
+    </div>
+  </div>
+  <div class="tl">
+
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1271 — 1279</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · YUAN</div>
+        <div class="year">1271 — 1279年</div>
+        <h4>忽必烈建元 · 崖山之后</h4>
+        <p class="desc">忽必烈采《易经》“大哉乾元”定国号大元（1271），定都大都（北京），<b>创设行省制（后世中国省制源头）</b>；1276年临安降元，1279年崖山海战陆秀夫负幼帝投海、文天祥殉节——唐末以来三百余年的分裂再度归于大一统。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>忽必烈一边用汉法建行省、修大运河，一边用站赤（驿站）连通横跨欧亚的草原商路——<b>就在元朝定鼎的二十多年里，一位威尼斯青年把东方的繁华写进了欧洲的集体梦想</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">威尼斯 · 欧亚 · MARCO POLO</div>
+        <div class="year">1271 — 1295年</div>
+        <h4>《马可·波罗游记》 · 东方的传奇</h4>
+        <p class="desc">威尼斯商人马可·波罗随父叔经陆路东来，在元朝游历十余年，1295年经海路返欧；狱中口述的<b>《游记》描绘了大都的纸币（宝钞）、泉州港百船云集与杭州“天城”的繁华</b>——这本书将在两百年后成为哥伦布随身携带的航海梦想。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>元代泉州（刺桐港）与威尼斯遥相呼应，构成欧亚海陆贸易的两端——<b>大航海的心理种子，早在13世纪末就已经种下</b>。</p></div>
+      </article>
+    </div>
+
+    <div class="wide-row">
+      <div class="wide-card">
+        <div class="col">
+          <div class="col-lbl l">PAX MONGOLICA · 跨大陆专题</div>
+          <h4>蒙古和平 · 人类第一次“欧亚直通车”</h4>
+          <p>13世纪下半叶至14世纪初，元朝与钦察、察合台、伊儿三大汗国名义上同属黄金家族，构成横跨欧亚的相对和平走廊（史称“蒙古和平”）。商人凭一枚官方牌符即可沿<b>站赤（驿站）</b>换马通行，从大都直抵黑海。</p>
+          <p style="margin-top:10px">火药、罗盘、活字与青花瓷顺商路西行，波斯苏麻离青料、阿拉伯天文仪器与《回回药方》东入中国——<b>但同一条高效商路，也将在半个世纪后把致命鼠疫从草原带进地中海</b>。</p>
+        </div>
+        <figure>
+          <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;border:1px solid rgba(201,169,98,.35);background:radial-gradient(ellipse at 50% 45%,#282015,#14100b)">
+  <defs>
+    <linearGradient id="landRoute" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6b93b5"/>
+      <stop offset="50%" stop-color="#c9a962"/>
+      <stop offset="100%" stop-color="#c0554a"/>
+    </linearGradient>
+    <linearGradient id="seaRoute" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6b93b5"/>
+      <stop offset="100%" stop-color="#c0554a"/>
+    </linearGradient>
+  </defs>
+  <!-- subtle grid -->
+  <g stroke="rgba(201,169,98,0.08)" stroke-width="1">
+    <line x1="0" y1="70" x2="640" y2="70"/><line x1="0" y1="140" x2="640" y2="140"/><line x1="0" y1="210" x2="640" y2="210"/>
+    <line x1="160" y1="0" x2="160" y2="280"/><line x1="320" y1="0" x2="320" y2="280"/><line x1="480" y1="0" x2="480" y2="280"/>
+  </g>
+  <!-- Title -->
+  <text x="320" y="30" text-anchor="middle" fill="#c9a962" font-size="13" letter-spacing="4" font-family="serif">13—14世纪 · 欧亚站赤与海路双线示意</text>
+  <!-- Land Silk Road (Pax Mongolica) -->
+  <path d="M 85 112 Q 165 82, 240 110 T 395 96 T 545 104" fill="none" stroke="url(#landRoute)" stroke-width="3" stroke-dasharray="6 4"/>
+  <!-- Maritime Silk Road -->
+  <path d="M 85 112 Q 170 198, 285 206 T 455 215 T 552 178" fill="none" stroke="url(#seaRoute)" stroke-width="2.5" opacity="0.8"/>
+  <!-- Connection Dadu-Quanzhou -->
+  <path d="M 545 104 Q 565 140, 552 178" fill="none" stroke="#c0554a" stroke-width="2" stroke-dasharray="3 3"/>
+  <!-- Nodes -->
+  <g font-family="serif" font-size="12">
+    <circle cx="85" cy="112" r="5.5" fill="#6b93b5" stroke="#e8ddc8" stroke-width="1.5"/>
+    <text x="85" y="96" text-anchor="middle" fill="#bcd4e8">威尼斯</text>
+    <circle cx="178" cy="96" r="4.5" fill="#6b93b5" stroke="#e8ddc8" stroke-width="1.2"/>
+    <text x="178" y="81" text-anchor="middle" fill="#a99a80">卡法 / 黑海</text>
+    <circle cx="268" cy="112" r="5" fill="#c9a962" stroke="#e8ddc8" stroke-width="1.3"/>
+    <text x="268" y="133" text-anchor="middle" fill="#e8ddc8">大不里士（伊儿汗国）</text>
+    <circle cx="388" cy="96" r="5" fill="#c9a962" stroke="#e8ddc8" stroke-width="1.3"/>
+    <text x="388" y="80" text-anchor="middle" fill="#e8ddc8">撒马尔罕</text>
+    <circle cx="545" cy="104" r="6" fill="#c0554a" stroke="#e8ddc8" stroke-width="1.5"/>
+    <text x="545" y="88" text-anchor="middle" fill="#f0b9b1" font-weight="bold">大都（北京）</text>
+    <circle cx="552" cy="178" r="6" fill="#c0554a" stroke="#e8ddc8" stroke-width="1.5"/>
+    <text x="552" y="200" text-anchor="middle" fill="#f0b9b1" font-weight="bold">泉州（刺桐港）</text>
+    <circle cx="330" cy="212" r="4.5" fill="#c9a962" stroke="#e8ddc8" stroke-width="1.2"/>
+    <text x="330" y="232" text-anchor="middle" fill="#a99a80">印度洋 · 霍尔木兹</text>
+  </g>
+  <!-- Legend -->
+  <text x="320" y="262" text-anchor="middle" fill="#8f7a4e" font-size="11" letter-spacing="1.5">东行：苏麻离青 · 天文仪器 · 威尼斯商旅　｜　西传：火药 · 罗盘 · 纸币概念 · 青花瓷</text>
+</svg>
+          <figcaption>13—14世纪欧亚海陆双线贸易与技术对流示意</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1280 — 1325</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · YUAN</div>
+        <div class="year">1280 — 1330年代</div>
+        <h4>郭守敬《授时历》与元曲黄金期</h4>
+        <p class="desc">天文学家郭守敬创制简仪、编定<b>《授时历》</b>，测出回归年为365.2425日（与三百年后欧洲格里历完全一致），并主持修通惠河直抵大都；同期因科举长期停废（1315年方恢复），大批文人转入勾栏瓦舍，<b>关汉卿《窦娥冤》、王实甫《西厢记》</b>成就元杂剧巅峰。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>元代文人在市井戏台用白话写杂剧，意大利诗人也在用市民听得懂的托斯卡纳方言写史诗——<b>14世纪初，东西方文学不约而同走向“市民化”与“母语化”</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">意大利 · 摩洛哥</div>
+        <div class="year">1308 — 1325年</div>
+        <h4>但丁《神曲》与伊本·白图泰启程</h4>
+        <p class="desc">佛罗伦萨流亡诗人但丁用意大利俗语写就<b>《神曲》</b>（约1308—1320），架起中世纪神学通往文艺复兴人文主义的桥梁；1325年，21岁的摩洛哥旅行家<b>伊本·白图泰</b>离开丹吉尔，用三十年游历近十二万公里，亲眼见证了元朝泉州与杭州的繁华。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>关汉卿、但丁与伊本·白图泰活在同一个三十年里——<b>当经典与修道院的垄断被打破，世俗情感与世界视野在欧亚两端同步苏醒</b>。</p></div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 肆 · 瘟疫与换代 ============ -->
+<section class="chapter" id="ch4">
+  <div class="chap-head">
+    <span class="chap-num">肆</span>
+    <div class="chap-txt">
+      <h2>瘟疫与换代</h2>
+      <p>1337 — 1368 · 黑死病、百年战争与大明重启</p>
+    </div>
+  </div>
+  <div class="tl">
+
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1347 / 1351</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · 元末</div>
+        <div class="year">1351年</div>
+        <h4>红巾军起义 · 挑动黄河天下反</h4>
+        <p class="desc">元末滥发宝钞引发恶性通胀，叠加黄河决口与大疫流行；1351年朝廷征发十五万民夫治河，“石人一只眼，挑动黄河天下反”传遍中原——<b>韩山童、刘福通揭竿而起，朱元璋、陈友谅、张士诚群雄并起</b>，元朝统治迅速瓦解。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>1340—1350年代，欧亚大陆同时遭遇气候转冷、大鼠疫与货币危机——<b>元末民变与欧洲黑死病爆发，共享同一份跨大陆天灾病历</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">欧洲 · PESTIS</div>
+        <div class="year">1347 — 1353年</div>
+        <h4>黑死病 · 撕裂中世纪的瘟疫</h4>
+        <p class="desc">鼠疫沿欧亚商路经克里米亚卡法港由热那亚商船传入西西里（1347），数年间夺去<b>欧洲约三分之一至一半人口</b>；薄伽丘在《十日谈》里写下佛罗伦萨的众生相。劳动力锐减反而推高工资、加速农奴制瓦解，间接催生了文艺复兴。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>同一场跨大陆瘟疫，在欧洲冲垮了封建庄园与教会权威，在元末加速了帝国崩塌——<b>人类第一次切身感受到，全球化的红利与灾难永远打包出售</b>。</p></div>
+      </article>
+    </div>
+
+    <div class="row">
+      <div class="mid"><span class="node"></span><span class="yr">1368</span></div>
+      <article class="card cn cell-l">
+        <div class="card-side">中国 · MING</div>
+        <div class="year">1368年</div>
+        <h4>徐达北伐 · 元遁漠北，大明建立</h4>
+        <p class="desc">朱元璋先后击败陈友谅、张士诚，<b>1368年正月在应天（南京）称帝建明</b>，命徐达、常遇春北伐，八月攻克大都；元顺帝北撤草原（北元），立国近百年的元朝退回漠北。一个高度内敛、强调稳定的农耕帝国即将重启。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>大明建立时，欧亚大陆的“草原直通车”随蒙古诸汗国衰落而中断——<b>陆路受阻的焦虑，将在下一个世纪把欧洲人推向茫茫大西洋</b>。</p></div>
+      </article>
+      <article class="card wx cell-r">
+        <div class="card-side">西欧 · 意大利</div>
+        <div class="year">1337 — 1360年代</div>
+        <h4>百年战争与文艺复兴破晓</h4>
+        <p class="desc">英法爆发<b>百年战争（1337—1453）</b>，英军长弓手在克雷西（1346）、普瓦捷（1356）击溃法国重甲骑士，宣告封建骑士时代落幕；与此同时，<b>彼特拉克（1304—1374）</b>在意大利重掘古典拉丁文献，“人文主义”第一缕曙光悄然升起。</p>
+        <div class="vs"><span class="vs-tag">东西对照</span><p>1368年，中国用一场彻底的陆地换代重建大一统，欧洲却在百年战争与瘟疫废墟里孕育民族国家与文艺复兴——<b>两条轨道即将迎来决定近代命运的大分岔</b>。</p></div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 专栏：星辰与行者 ============ -->
+<section class="axial" id="axial">
+  <div class="axial-head">
+    <div class="tag">SPECIAL · 专题</div>
+    <h3>星辰与行者</h3>
+    <div class="en">EAST · 理学 · 词魄 · 历法 · 杂剧 ｜ WEST · 骑士 · 神学 · 游记 · 史诗</div>
+  </div>
+  <p class="axial-intro">这是一个旧秩序剧烈震荡、新视野破土而出的时代。东方在理学、词曲与精密历法里安顿人心，西方与伊斯兰世界在圣战、经院哲学、万里行旅与母语史诗里寻找出路——八个人，照亮大陆路口的两个半世纪。</p>
+  <div class="axial-grid">
+    <div class="person">
+      <div class="who">朱熹</div>
+      <div class="life">1130 — 1200 · 中国 · 理学</div>
+      <div class="what">集宋代理学之大成，《四书章句集注》成为此后七百年科举取士的标准教科书。</div>
+    </div>
+    <div class="person">
+      <div class="who">辛弃疾</div>
+      <div class="life">1140 — 1207 · 中国 · 词人</div>
+      <div class="what">“醉里挑灯看剑”——把家国之痛与英雄失路写进豪放词巅峰的沙场文人。</div>
+    </div>
+    <div class="person">
+      <div class="who">郭守敬</div>
+      <div class="life">1231 — 1316 · 中国 · 天文水利</div>
+      <div class="what">创制简仪、编定《授时历》（精度与三百年后格里历一致）、修通惠河直抵大都。</div>
+    </div>
+    <div class="person">
+      <div class="who">关汉卿</div>
+      <div class="life">约1230 — 1300 · 中国 · 戏曲</div>
+      <div class="what">《窦娥冤》等六十余部杂剧——用市井白话写尽人间不平的“梨园领袖”。</div>
+    </div>
+    <div class="person">
+      <div class="who">萨拉丁</div>
+      <div class="life">1137 — 1193 · 阿尤布 · 统帅</div>
+      <div class="what">收复耶路撒冷却严禁屠城——以宽容与骑士风度赢得东西方共同敬重的苏丹。</div>
+    </div>
+    <div class="person">
+      <div class="who">托马斯·阿奎那</div>
+      <div class="life">1225 — 1274 · 意大利 · 神学</div>
+      <div class="what">《神学大全》——用亚里士多德逻辑为基督教信仰搭起经院哲学的理性巅峰。</div>
+    </div>
+    <div class="person">
+      <div class="who">马可·波罗</div>
+      <div class="life">1254 — 1324 · 威尼斯 · 旅行家</div>
+      <div class="what">《马可·波罗游记》把元朝纸币、运河与泉州港写进欧洲人的东方想象，点燃大航海梦想。</div>
+    </div>
+    <div class="person">
+      <div class="who">但丁</div>
+      <div class="life">1265 — 1321 · 佛罗伦萨 · 诗人</div>
+      <div class="what">《神曲》——用意大利俗语写就的精神史诗，“中世纪最后一位诗人，新时代最初一位诗人”。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 彩蛋与人间烟火 ============ -->
+<section class="fun-extras" id="fun-extras">
+  <div class="fun-head">
+    <div class="tag">TIME SYNC &amp; EVERYDAY LIFE</div>
+    <h3>同龄人错位感 · 原来他们活在同一个年代</h3>
+    <p class="sub">打破课本分科造成的时空错觉：把东方与西方的同代人放进同一张日历</p>
+  </div>
+  <div class="sync-grid">
+    <article class="sync-card"><span class="sync-yr">1187年</span><h4>萨拉丁收复耶路撒冷那年，辛弃疾正在江西写词</h4><p>1187年萨拉丁在哈丁大捷后收复圣城、震动整个欧洲；同年，47岁的辛弃疾正被罢官闲居江西上饶带湖，在词章里写下满纸壮志难酬。</p></article>
+    <article class="sync-card"><span class="sync-yr">1215年</span><h4>英国签《大宪章》同年，成吉思汗攻陷金中都</h4><p>1215年6月，英王约翰在兰尼米德草地被迫签署《大宪章》；就在前一个月（1215年5月），蒙古大军攻破金中都（今北京），华北易主。</p></article>
+    <article class="sync-card"><span class="sync-yr">1320 — 1325年</span><h4>但丁刚写完《神曲》，伊本·白图泰就启程去中国</h4><p>约1320年但丁完成《神曲》（次年病逝）；四年后（1325），21岁的摩洛哥青年伊本·白图泰离家远行，日后亲眼见到了元朝泉州港遮天蔽日的巨型帆船。</p></article>
+  </div>
+  <div class="life-wrap">
+    <div class="life-title">
+      <div class="tag">ORDINARY PEOPLE</div>
+      <h4>普通人的一天 · 南宋临安 / 元代泉州市民 vs 13世纪巴黎 / 威尼斯市民</h4>
+    </div>
+    <div class="life-grid">
+      <div class="life-card cn">
+        <div class="life-side">中国 · 市井</div>
+        <div class="life-role">南宋临安与元代泉州市民</div>
+        <ul class="life-list">
+          <li><b>餐桌</b>临安流行“南料北烹”，宋嫂鱼羹、茶坊点茶、夜市卤味一应俱全；元代后北方烤肉、回回面食与中原菜肴进一步交融。</li>
+          <li><b>钱包</b>南宋用“会子”、元朝用“中统钞 / 至元钞”，普通人早已习惯揣着纸币买菜坐船——马可·波罗看到“树皮换黄金”惊叹不已。</li>
+          <li><b>消遣</b>逛瓦舍听讲史、看关汉卿杂剧；泉州市民常在刺桐港围观阿拉伯与印度商船卸下香料、运走青花瓷与丝绸。</li>
+        </ul>
+      </div>
+      <div class="life-card wx">
+        <div class="life-side">西方 · 世界 · 市井</div>
+        <div class="life-role">13世纪巴黎学生与威尼斯商港市民</div>
+        <ul class="life-list">
+          <li><b>餐桌</b>小麦面包、炖豆肉与葡萄酒为主；威尼斯与热那亚富户已开始炫耀来自东方的昂贵胡椒、肉桂与蔗糖。</li>
+          <li><b>钱包</b>威尼斯杜卡特金币与佛罗伦萨弗罗林金币信用极硬，意大利商行已开始使用汇票、合伙制与复式记账雏形。</li>
+          <li><b>烦恼</b>巴黎拉丁区学生热衷神学辩论、围观哥特式大教堂动工；到了14世纪中叶，人人谈之色变的则是随时敲门的百年战争苛捐与黑死病。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="life-vs"><b>市井对照：</b>临安与泉州早已用上了纸币和市民剧场，威尼斯与佛罗伦萨正发明金币、汇票与大学——<b>13—14世纪的欧亚商港，已经悄悄拼出了近代商业文明的第一块拼图</b>。</div>
+  </div>
+</section>
+
+<!-- ============ 总对照 ============ -->
+<section class="summary" id="summary">
+  <h3>总对照 · 大陆路口时代的中国与世界</h3>
+  <p class="sub">六个维度，看清1099—1368年的剧变与贯通</p>
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>维度</th>
+        <th class="c">中国 · 宋金元（1099—1368）</th>
+        <th class="w">西方 · 伊斯兰 · 蒙古西翼（同期）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>政治形态</td>
+        <td>宋金南北对峙 → 蒙古崛起 → 元朝大一统（行省制）→ 红巾起义明代元</td>
+        <td>十字军国家兴衰 → 阿尤布/马木鲁克；英法王权成长（《大宪章》/议会雏形）；四大汗国分立</td>
+      </tr>
+      <tr>
+        <td>权力逻辑</td>
+        <td>南宋文官共治 → 元代草原忽里台＋汉地官僚并轨（四等人制摩擦）</td>
+        <td>封建契约与王权受限（西欧）；马木鲁克军事奴隶制（埃及）；黄金家族血统（汗国）</td>
+      </tr>
+      <tr>
+        <td>军事</td>
+        <td>南宋水师、火药武器与山城防御；蒙古轻重骑兵＋回回炮攻城术</td>
+        <td>骑士团与重甲冲锋 → 英国长弓破骑兵（百年战争）；马木鲁克骑射止步蒙古</td>
+      </tr>
+      <tr>
+        <td>经济</td>
+        <td>江南市镇与海外市舶极盛（泉州港）；纸币（会子/宝钞）全国流通与后期通胀</td>
+        <td>意大利城邦商业革命（威尼斯/佛罗伦萨金币、汇票、银行）；黑死病后农奴制加速松动</td>
+      </tr>
+      <tr>
+        <td>思想文化</td>
+        <td>朱熹理学定型为官方正统；市民文化爆发（宋词、元杂剧、白话话本）</td>
+        <td>经院哲学巅峰（阿奎那）与欧洲大学兴起；但丁、彼特拉克开启母语文学与人文主义</td>
+      </tr>
+      <tr>
+        <td>技术与交流</td>
+        <td>《授时历》、青花瓷成熟、活字与火药西传；阿拉伯天文历算与医药东入</td>
+        <td>罗盘与火药传入改变航海与战争；造纸术普及欧洲；《马可·波罗游记》点燃东方想象</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insights">
+    <div class="insight">
+      <b>第一次欧亚直通车</b>
+      <p>蒙古帝国的征服极其残酷，却在客观上第一次把东亚、中亚、波斯与东欧放进同一个驿站与商路体系——火药、罗盘、天文与纸币概念沿站赤双向对流，人类第一次真正摸到了“大陆连通”的边缘。</p>
+    </div>
+    <div class="insight">
+      <b>1215：最远的“同年”</b>
+      <p>成吉思汗攻陷金中都与英王签署《大宪章》发生在同一年。一边是草原征服催生超大规模行省帝国，一边是岛国封建契约长出限制王权的基因——后来七百年的制度差异，在这一年已有清晰的轮廓。</p>
+    </div>
+    <div class="insight">
+      <b>全球化的第一张账单</b>
+      <p>1347年的黑死病顺着“蒙古和平”的商路从草原一路传到佛罗伦萨与伦敦。它证明了一件事：当大陆真正连成一体时，商品、技术与瘟疫走的是同一条路。</p>
+    </div>
+    <div class="insight">
+      <b>陆路关闭，海洋将启</b>
+      <p>1368年元朝北遁、随后帖木儿与奥斯曼阻断传统陆路，欧亚大陆的“直通车”戛然而止。东方选择回撤重建大明农耕秩序，西方则被迫把目光投向大西洋——下一辑的“换轨”，正由此开场。</p>
+    </div>
+  </div>
+
+  <div class="next-box" style="margin-top:34px;border:1px solid var(--gold-dim);border-radius:14px;padding:24px 28px;background:linear-gradient(120deg,rgba(201,169,98,.09),rgba(107,147,181,.06))">
+    <div style="font-size:11.5px;letter-spacing:.35em;color:var(--gold-dim);margin-bottom:6px">世界史对照系列 · NEXT</div>
+    <h4 style="font-family:var(--serif);font-size:21px;color:var(--gold);margin-bottom:8px;letter-spacing:.05em">第八辑 · 明清与世界的换轨（1368 — 1912）</h4>
+    <p style="font-size:13.8px;color:var(--ink-dim);line-height:1.8">洪武建制与君士坦丁堡陷落、郑和下西洋与哥伦布抵达美洲、康乾盛世与科学/工业革命——当陆路红利耗尽、海洋与蒸汽改写规则，两条轨道将迎来五百年的大换轨与总清算。</p>
+  </div>
+</section>
+
+<nav class="ep-pager" aria-label="辑间翻页">
+  <a class="ep-btn prev" href="08-分裂与融汇时间轴.html"><span class="ep-lbl">← 上一辑</span><span class="ep-name">第六辑 · 分裂与融汇（756—1099）</span></a>
+  <a class="ep-btn home" href="index.html">☰ 返回目录</a>
+  <a class="ep-btn next" href="07-明清世界时间轴.html"><span class="ep-lbl">下一辑 →</span><span class="ep-name">第八辑 · 明清换轨（1368—1912）</span></a>
+</nav>
+</main>
+
+<footer>
+  <div class="f1">同一条时间轴上的世界 · 大陆的路口</div>
+  <p>史料参考：脱脱等《宋史》《金史》、宋濂等《元史》、《蒙古秘史》、《马可·波罗游记》、《伊本·白图泰游记》、《剑桥中国辽西夏金元史》、《剑桥中世纪史》、杉山正明《忽必烈的挑战》、阿布-卢格霍德《欧洲霸权之前》等通行学术成果；年代以学界通说为准（个别细节如蒙哥死因、黑死病死亡比例等存在学术讨论）。</p>
+  <p style="margin-top:14px; color:#5c5343">世界史对照系列 · 第七辑 · 2026年10月 ｜ <a href="08-分裂与融汇时间轴.html" style="color:#8f7a4e">← 第六辑 · 融汇</a> ｜ <a href="07-明清世界时间轴.html" style="color:#8f7a4e">第八辑 · 明清换轨 →</a></p>
+</footer>
+
+<div id="lb"><img alt="" id="lb-img" src=""><div class="cap" id="lb-cap"></div></div>
+
+<script>
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.card,.wide-row').forEach(el => io.observe(el));
+
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+document.querySelectorAll('figure img').forEach(img => {
+  img.addEventListener('click', () => {
+    lbImg.src = img.src;
+    const cap = img.closest('figure').querySelector('figcaption');
+    lbCap.textContent = cap ? cap.textContent : '';
+    lb.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  });
+});
+lb.addEventListener('click', () => { lb.classList.remove('show'); document.body.style.overflow = ''; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { lb.classList.remove('show'); document.body.style.overflow = ''; } });
+</script>
+</body>
+</html>
