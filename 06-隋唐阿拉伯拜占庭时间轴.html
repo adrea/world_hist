@@ -298,6 +298,40 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
   .sync-grid,.life-grid{grid-template-columns:1fr}
   .life-wrap{padding:20px 18px}
 }
+
+/* ============ 辑间翻页导航 ============ */
+.ep-pager{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;
+  margin-top:46px;padding-top:28px;border-top:1px solid var(--line);
+}
+.ep-btn{
+  display:inline-flex;flex-direction:column;gap:3px;text-decoration:none;
+  padding:14px 20px;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  color:var(--ink);transition:.22s;
+}
+.ep-btn:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.38)}
+.ep-btn .ep-lbl{font-size:11px;letter-spacing:.22em;color:var(--ink-faint)}
+.ep-btn .ep-name{font-family:var(--serif);font-size:15.5px;color:#f0e6cf;letter-spacing:.04em}
+.ep-btn.prev{align-items:flex-start;justify-self:start}
+.ep-btn.next{
+  align-items:flex-end;justify-self:end;text-align:right;
+  border-color:var(--gold-dim);
+  background:linear-gradient(160deg,rgba(201,169,98,.16),rgba(33,27,19,.95));
+}
+.ep-btn.next .ep-lbl{color:var(--gold)}
+.ep-btn.next .ep-name{color:var(--gold);font-weight:700}
+.ep-btn.home{
+  align-items:center;justify-self:center;padding:12px 18px;
+  font-family:var(--serif);font-size:13.5px;color:var(--ink-dim);letter-spacing:.12em;
+}
+.ep-btn.home:hover{color:var(--gold)}
+.ep-spacer{display:block}
+@media (max-width:860px){
+  .ep-pager{grid-template-columns:1fr;gap:10px}
+  .ep-btn.prev,.ep-btn.next,.ep-btn.home{width:100%;justify-self:stretch;align-items:center;text-align:center}
+  .ep-spacer{display:none}
+}
 </style>
 </head>
 <body data-page-node-id="XOSgHrJK5pHmG3ZX4ob7oL">
@@ -305,13 +339,13 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
 <header data-page-node-id="Pre4jOPV5CjoNOJsEfNGjp" class="hero">
   <div data-page-node-id="CdTEbE8JyRAxyFOVwxemlJ" class="hero-badge"><!--pnid:7sUwaxtzepKhWprQWo8vhi-->世界史对照系列 · 第五辑</div>
   <div data-page-node-id="ymAvm8U8G6hBZQNTmNrYs3" class="series-nav">
-    <a data-page-node-id="3l8euYrQc2wxfyHscdx7HV" href="春秋世界时间轴.html"><!--pnid:p6nl7N4YPIuSBiiISjw4Cz-->← 第一辑 · 春秋</a>
+    <a data-page-node-id="3l8euYrQc2wxfyHscdx7HV" href="03-春秋世界时间轴.html"><!--pnid:p6nl7N4YPIuSBiiISjw4Cz-->← 第一辑 · 春秋</a>
     <span data-page-node-id="NYrGxx3zfl1g5xWPvQHfKI" class="sep"><!--pnid:asiockr438jqGLkQeF9u2I-->|</span>
-    <a data-page-node-id="NkPvAY4YzHe90j8MPLKv8J" href="战国世界时间轴.html"><!--pnid:ZbDmbtzxnMNXBlDt8P8Lw2-->← 第二辑 · 战国</a>
+    <a data-page-node-id="NkPvAY4YzHe90j8MPLKv8J" href="01-战国世界时间轴.html"><!--pnid:ZbDmbtzxnMNXBlDt8P8Lw2-->← 第二辑 · 战国</a>
     <span data-page-node-id="aVqvjMifkBEyfguMZFlUC6" class="sep"><!--pnid:nTh6a4qoQWQAiklYynuaoY-->|</span>
-    <a data-page-node-id="F92E97yHklh2JoIKaId2xk" href="秦汉罗马时间轴.html"><!--pnid:cYKwcHNTuQveWnDL3BPOpz-->← 第三辑 · 秦汉与罗马</a>
+    <a data-page-node-id="F92E97yHklh2JoIKaId2xk" href="02-秦汉罗马时间轴.html"><!--pnid:cYKwcHNTuQveWnDL3BPOpz-->← 第三辑 · 秦汉与罗马</a>
     <span data-page-node-id="sI5QYfj0prTe2m5pVS2lrJ" class="sep"><!--pnid:yX4AfPV6qWiwMMPgy241gg-->|</span>
-    <a data-page-node-id="SbkhDqZpfVpBrZJINEyWdV" href="三国两晋罗马衰亡时间轴.html"><!--pnid:WFSXMiJ6njrc43bZWPxHYt-->← 第四辑 · 黄昏</a>
+    <a data-page-node-id="SbkhDqZpfVpBrZJINEyWdV" href="05-三国两晋罗马衰亡时间轴.html"><!--pnid:WFSXMiJ6njrc43bZWPxHYt-->← 第四辑 · 黄昏</a>
     <span data-page-node-id="TnGJ4DId3ewvExsYWWWmvq" class="sep"><!--pnid:O8tXR507XUmlTD3fTHMUYR-->|</span>
     <span data-page-node-id="Zl9Be9ii4YetuNC9kLKtL1" class="cur"><!--pnid:azRLjkyIZ7S9G3e3sAYyen-->第五辑 · 黎明（589—755）</span>
   </div>
@@ -843,13 +877,18 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
   </div>
 </section>
 
+<nav class="ep-pager" aria-label="辑间翻页">
+  <a class="ep-btn prev" href="05-三国两晋罗马衰亡时间轴.html"><span class="ep-lbl">← 上一辑</span><span class="ep-name">第四辑 · 黄昏（220—589）</span></a>
+  <a class="ep-btn home" href="index.html">☰ 返回目录</a>
+  <a class="ep-btn next" href="08-分裂与融汇时间轴.html"><span class="ep-lbl">下一辑 →</span><span class="ep-name">第六辑 · 分裂与融汇（756—1099）</span></a>
+</nav>
 </main>
 
 <footer data-page-node-id="rd6BWifNQXKNbHTOqtOnVm">
   <div data-page-node-id="wcGqgYYjpp3Wul9LFiQISA" class="f1"><!--pnid:ft7DTYFGJzsWpKhQwaEtWW-->同一条时间轴上的世界 · 新秩序的黎明</div>
   <p data-page-node-id="ITNxFSM22BJGMc7wgQRyFz"><!--pnid:FoxWNh2Bnf8sCZT2MxoVRm-->史料参考：魏徵等《隋书》、刘昫《旧唐书》、欧阳修等《新唐书》、司马光《资治通鉴》、塔巴里《历代先知与帝王史》、普罗柯比《战史》、《剑桥中世纪史》、《剑桥伊斯兰史》、陈寅恪《隋唐制度渊源略论稿》、爱德华·吉本《罗马帝国衰亡史》等通行学术成果；年代以学界通说为准（如穆罕默德迁麦地那622年、怛罗斯之战751年、图尔之战732年等，个别细节或存异说）。</p>
   <p data-page-node-id="IQaO4IdMEDpSYebZaBV7PY"><!--pnid:AtkSfn559oUKos8ObmkdPl-->图片说明：配图来自公开互联网（维基媒体、博物馆官网、百科图库等公开渠道），文物及古代艺术品图片版权归相关博物馆/机构所有，历史绘画多为公有领域作品。本页面仅供个人学习与研究使用，不作商业用途。</p>
-  <p data-page-node-id="Q3DT8kRpUFEieOmFPtzqRx" style="margin-top:14px; color:#5c5343"><!--pnid:xp0sQwPluhvUCEzcxjIwZ4-->世界史对照系列 · 第五辑 · 2026年10月 ｜ <a data-page-node-id="aJ2WSH4XX0xVFke3HgTCqN" href="春秋世界时间轴.html" style="color:#8f7a4e"><!--pnid:pNUe7TeW88QUOz43EMNzb9-->← 第一辑 · 春秋</a><!--pnid:6XGCHiuzSaR7my8N9pg9Ch--> ｜ <a data-page-node-id="KEfXyjpYHKsY1J0pB9M153" href="战国世界时间轴.html" style="color:#8f7a4e"><!--pnid:SXzr8GR8WAVz4pDzI5oJsL-->← 第二辑 · 战国</a><!--pnid:FB6PyJhkEcfTm2Z7TMk5ot--> ｜ <a data-page-node-id="l5skQUaWlJUjBqYhMXKmAd" href="秦汉罗马时间轴.html" style="color:#8f7a4e"><!--pnid:NA7E5pDad3JGA1kXenaqrG-->← 第三辑 · 秦汉与罗马</a><!--pnid:foyMLmUWAivUke68aBs6zU--> ｜ <a data-page-node-id="EnSuTC6iAmwtOikxhs2p80" href="三国两晋罗马衰亡时间轴.html" style="color:#8f7a4e"><!--pnid:csEZOWDY2UwxNqFwfaWIZg-->← 第四辑 · 黄昏</a></p>
+  <p data-page-node-id="Q3DT8kRpUFEieOmFPtzqRx" style="margin-top:14px; color:#5c5343"><!--pnid:xp0sQwPluhvUCEzcxjIwZ4-->世界史对照系列 · 第五辑 · 2026年10月 ｜ <a data-page-node-id="aJ2WSH4XX0xVFke3HgTCqN" href="03-春秋世界时间轴.html" style="color:#8f7a4e"><!--pnid:pNUe7TeW88QUOz43EMNzb9-->← 第一辑 · 春秋</a><!--pnid:6XGCHiuzSaR7my8N9pg9Ch--> ｜ <a data-page-node-id="KEfXyjpYHKsY1J0pB9M153" href="01-战国世界时间轴.html" style="color:#8f7a4e"><!--pnid:SXzr8GR8WAVz4pDzI5oJsL-->← 第二辑 · 战国</a><!--pnid:FB6PyJhkEcfTm2Z7TMk5ot--> ｜ <a data-page-node-id="l5skQUaWlJUjBqYhMXKmAd" href="02-秦汉罗马时间轴.html" style="color:#8f7a4e"><!--pnid:NA7E5pDad3JGA1kXenaqrG-->← 第三辑 · 秦汉与罗马</a><!--pnid:foyMLmUWAivUke68aBs6zU--> ｜ <a data-page-node-id="EnSuTC6iAmwtOikxhs2p80" href="05-三国两晋罗马衰亡时间轴.html" style="color:#8f7a4e"><!--pnid:csEZOWDY2UwxNqFwfaWIZg-->← 第四辑 · 黄昏</a></p>
 </footer>
 
 <div data-page-node-id="aEAwxYxMzj49i8kqlPXyJg" id="lb"><img data-page-node-id="UHzgjktU7HHbD7hgzlr2zr" alt id="lb-img" src><div data-page-node-id="YnYKvSFGrMffoEUL3EMlF4" class="cap" id="lb-cap"></div></div>
