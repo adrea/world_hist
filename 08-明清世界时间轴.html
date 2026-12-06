@@ -327,6 +327,41 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
   .ep-btn.prev,.ep-btn.next,.ep-btn.home{width:100%;justify-self:stretch;align-items:center;text-align:center}
   .ep-spacer{display:none}
 }
+
+/* ============ 一手原声史料对读 ============ */
+.sources{padding-top:58px}
+.src-head{text-align:center;margin-bottom:24px}
+.src-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.src-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.src-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.src-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:14px;padding:22px 24px 18px;
+  display:flex;flex-direction:column;
+}
+.src-card.cn{border-left:3px solid var(--cn)}
+.src-card.wx{border-right:3px solid var(--wx)}
+.src-kind{font-size:11.5px;letter-spacing:.25em;font-weight:700;margin-bottom:8px}
+.src-card.cn .src-kind{color:var(--cn)}
+.src-card.wx .src-kind{color:var(--wx)}
+.src-card h4{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:10px;letter-spacing:.04em}
+.src-card blockquote{
+  font-family:var(--serif);font-size:15.2px;color:#ead9b4;line-height:1.88;
+  border-left:3px solid var(--gold-dim);padding:6px 0 6px 14px;margin:4px 0 12px;
+  background:rgba(201,169,98,.04);border-radius:0 8px 8px 0;
+}
+.src-cite{font-size:12px;color:var(--gold-dim);margin-bottom:10px;letter-spacing:.04em}
+.src-note{font-size:13.3px;color:var(--ink-dim);line-height:1.75;margin-top:auto}
+.src-vs{
+  margin-top:16px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.src-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .src-grid{grid-template-columns:1fr}
+  .src-card{padding:18px 18px 16px}
+}
 </style>
 </head>
 <body data-page-node-id="ak9EVzVeymEZrJD0VHXoxo">
@@ -364,6 +399,7 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
     <a data-page-node-id="NdmVCGvC4vpReRFKjeheS0" href="#ch3"><!--pnid:ZZRPzqXCvjcMUkzCcdyOdQ-->叁 · 康乾与启蒙</a>
     <a data-page-node-id="uopEfjPVGCPSNhYxcPKWPH" href="#ch4"><!--pnid:ODGDGLIdnpFM8yNRT2LoKI-->肆 · 裂谷与终局</a>
     <a data-page-node-id="4JmYSdcB43YgTe5Y40fdfT" href="#axial"><!--pnid:q1wHkiBNJtbJvUXISnReFu-->御座与头脑</a>
+    <a href="#sources">原声史料</a>
     <a href="#fun-extras">彩蛋与人间</a>
     <a data-page-node-id="9PSPAqewmcxtP0KM4bB08F" href="#summary"><!--pnid:PNBQJXXt8ZPvnDTkbvR3r5-->总对照</a>
   </nav>
@@ -794,6 +830,32 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
 </section>
 
 <!--pnid:SqLAveVdBLvjoch3gDD0gY--><!-- ============ 总对照 ============ -->
+<!-- ============ 一手原声史料对读 ============ -->
+<section class="sources" id="sources">
+  <div class="src-head">
+    <div class="tag">PRIMARY SOURCES · 原声史料</div>
+    <h3>一手文献对读 · 听见当事人的声音</h3>
+    <p class="sub">外交原声 · 1793年两个平行宇宙的对话</p>
+  </div>
+  <div class="src-grid">
+    <article class="src-card cn">
+      <div class="src-kind">中国 · 清廷官方国书（1793年）</div>
+      <h4>乾隆帝《赐英吉利国王敕谕》</h4>
+      <blockquote>「天朝物产丰盈，无所不有，原不藉外夷货物以通有无。特因天朝所产茶叶、瓷器、丝斤，为西洋各国及尔国必需之物，是以加恩体恤，在澳门开设洋行。」</blockquote>
+      <div class="src-cite">出处：清高宗乾隆五十八年（1793）赐英王乔治三世敕谕</div>
+      <p class="src-note">站在农耕帝国自身逻辑里，这番话并不荒谬：清朝国内市场庞大、财政盈余，在朝贡体系视野中，批准广州十三行通商已是皇帝对远人的单方面恩赐。</p>
+    </article>
+    <article class="src-card wx">
+      <div class="src-kind">英国 · 使团私人日记（1793—1794）</div>
+      <h4>马戛尔尼眼中的“头等战舰”</h4>
+      <blockquote>「中华帝国就像一艘破败衰老的头等战舰，全靠一连串能干警惕的船长勉强维持漂浮了一百五十年；只要甲板上换个平庸的船长，它便再也无法按旧船底重建。」</blockquote>
+      <div class="src-cite">出处：乔治·马戛尔尼使华日记（George Macartney Journal，1794年初）</div>
+      <p class="src-note">刚经历过工业革命与皇家海军洗礼的英国外交官，敏锐地看穿了盛世表象下的制度老化——遗憾的是，双方当时谁也无法说服谁，最终留给半个世纪后的炮舰去强行翻译。</p>
+    </article>
+  </div>
+  <div class="src-vs"><b>对读手记：</b>两段 1793 年的原文，把“大分流”最直观地定格在一张纸上：乾隆讲的是几千年的“天朝恩威与礼制秩序”，马戛尔尼算的是工业时代的“舰队纪律与长期增长率”。</div>
+</section>
+
 <!-- ============ 彩蛋与人间烟火 ============ -->
 <section class="fun-extras" id="fun-extras">
   <div class="fun-head">

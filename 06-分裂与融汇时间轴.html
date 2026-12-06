@@ -328,6 +328,41 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
   .ep-btn.prev,.ep-btn.next,.ep-btn.home{width:100%;justify-self:stretch;align-items:center;text-align:center}
   .ep-spacer{display:none}
 }
+
+/* ============ 一手原声史料对读 ============ */
+.sources{padding-top:58px}
+.src-head{text-align:center;margin-bottom:24px}
+.src-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.src-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.src-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.src-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:14px;padding:22px 24px 18px;
+  display:flex;flex-direction:column;
+}
+.src-card.cn{border-left:3px solid var(--cn)}
+.src-card.wx{border-right:3px solid var(--wx)}
+.src-kind{font-size:11.5px;letter-spacing:.25em;font-weight:700;margin-bottom:8px}
+.src-card.cn .src-kind{color:var(--cn)}
+.src-card.wx .src-kind{color:var(--wx)}
+.src-card h4{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:10px;letter-spacing:.04em}
+.src-card blockquote{
+  font-family:var(--serif);font-size:15.2px;color:#ead9b4;line-height:1.88;
+  border-left:3px solid var(--gold-dim);padding:6px 0 6px 14px;margin:4px 0 12px;
+  background:rgba(201,169,98,.04);border-radius:0 8px 8px 0;
+}
+.src-cite{font-size:12px;color:var(--gold-dim);margin-bottom:10px;letter-spacing:.04em}
+.src-note{font-size:13.3px;color:var(--ink-dim);line-height:1.75;margin-top:auto}
+.src-vs{
+  margin-top:16px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.src-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .src-grid{grid-template-columns:1fr}
+  .src-card{padding:18px 18px 16px}
+}
 </style>
 </head>
 <body data-page-node-id="Zs43xnbz0yuouuu28eZzlw">
@@ -361,6 +396,7 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
     <a data-page-node-id="tjpIV6NhygDMfhIV1Ll336" href="#ch3"><!--pnid:zaPJJU545JWWnUHKM4KMY7-->叁 · 文治的新路</a>
     <a data-page-node-id="m5P3oOFBmzsTcmyXInHeqj" href="#ch4"><!--pnid:0jDBRSW5IwN6XV5Mpc0zju-->肆 · 黎明前的对撞</a>
     <a data-page-node-id="HyOd4KeiElmA13byI8IkVw" href="#axial"><!--pnid:TqCWr29BUnoIGAv41k8nK3-->双峰专栏</a>
+    <a href="#sources">原声史料</a>
     <a href="#fun-extras">彩蛋与人间</a>
     <a data-page-node-id="5FltbyntQnVP5rScQLX9ey" href="#summary"><!--pnid:odlfCFriEN2a00I9DNz5SE-->总对照</a>
   </nav>
@@ -791,6 +827,32 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
 </section>
 
 <!--pnid:dKWOfUb1sgrvEGVjVp9bSU--><!-- ============ 总对照 ============ -->
+<!-- ============ 一手原声史料对读 ============ -->
+<section class="sources" id="sources">
+  <div class="src-head">
+    <div class="tag">PRIMARY SOURCES · 原声史料</div>
+    <h3>一手文献对读 · 听见当事人的声音</h3>
+    <p class="sub">11世纪双面原声 · 实验记录 vs 教权宣言</p>
+  </div>
+  <div class="src-grid">
+    <article class="src-card cn">
+      <div class="src-kind">中国 · 北宋科学笔记（约1086—1093）</div>
+      <h4>沈括记录地磁偏角</h4>
+      <blockquote>「方家以磁石磨针锋，则能指南，然常微偏东，不全南也。水浮多荡摇，指爪及碗唇上皆可为之……不若缕悬为最善。」</blockquote>
+      <div class="src-cite">出处：沈括《梦溪笔谈》卷二十四《杂志一》</div>
+      <p class="src-note">没有先验教条，全凭反复动手对比“水浮、指甲、碗边、蚕丝悬挂”四种磁针装置，比欧洲早四百年清晰写下“磁北与真北并不重合”的实证观察。</p>
+    </article>
+    <article class="src-card wx">
+      <div class="src-kind">罗马 · 教廷档案（1075年）</div>
+      <h4>格里高利七世《教皇敕令》</h4>
+      <blockquote>「唯有罗马主教当之无愧被称为普世主教；唯有他能任免主教……唯有他有权废黜皇帝；他不受任何人审判。」</blockquote>
+      <div class="src-cite">出处：教皇格里高利七世《教皇敕令》（Dictatus Papae，1075年）</div>
+      <p class="src-note">就在卡诺莎雪地跪拜前两年，罗马教廷写下这份共 27 条的强硬备忘录——中世纪欧洲随后两百年的政教冲突、大学法学兴起与宪政分权萌芽，皆源于此。</p>
+    </article>
+  </div>
+  <div class="src-vs"><b>对读手记：</b>同一代人（1075—1090年代），东方的退休官员在园子里拿蚕丝吊着磁针测地磁偏角，西方的教皇在罗马起草废黜皇帝的教义条文——11世纪的东西方，在完全不同的频道上各攀巅峰。</div>
+</section>
+
 <!-- ============ 彩蛋与人间烟火 ============ -->
 <section class="fun-extras" id="fun-extras">
   <div class="fun-head">

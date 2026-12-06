@@ -319,6 +319,41 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
   .ep-btn.prev,.ep-btn.next,.ep-btn.home{width:100%;justify-self:stretch;align-items:center;text-align:center}
   .ep-spacer{display:none}
 }
+
+/* ============ 一手原声史料对读 ============ */
+.sources{padding-top:58px}
+.src-head{text-align:center;margin-bottom:24px}
+.src-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.src-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.src-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.src-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:14px;padding:22px 24px 18px;
+  display:flex;flex-direction:column;
+}
+.src-card.cn{border-left:3px solid var(--cn)}
+.src-card.wx{border-right:3px solid var(--wx)}
+.src-kind{font-size:11.5px;letter-spacing:.25em;font-weight:700;margin-bottom:8px}
+.src-card.cn .src-kind{color:var(--cn)}
+.src-card.wx .src-kind{color:var(--wx)}
+.src-card h4{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:10px;letter-spacing:.04em}
+.src-card blockquote{
+  font-family:var(--serif);font-size:15.2px;color:#ead9b4;line-height:1.88;
+  border-left:3px solid var(--gold-dim);padding:6px 0 6px 14px;margin:4px 0 12px;
+  background:rgba(201,169,98,.04);border-radius:0 8px 8px 0;
+}
+.src-cite{font-size:12px;color:var(--gold-dim);margin-bottom:10px;letter-spacing:.04em}
+.src-note{font-size:13.3px;color:var(--ink-dim);line-height:1.75;margin-top:auto}
+.src-vs{
+  margin-top:16px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.src-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .src-grid{grid-template-columns:1fr}
+  .src-card{padding:18px 18px 16px}
+}
 </style>
 </head>
 <body data-page-node-id="oc4wjMzoUwVPwiUviGhZEJ">
@@ -339,6 +374,7 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
     <a data-page-node-id="JeoWHKzBDSJsMZ1fWOn0bk" href="#axial"><!--pnid:H6rgZGbPWBImQIL1X4Z1SN-->轴心时代</a>
     <a data-page-node-id="brlHMRYnVxe3nI2KPEgJYq" href="#ch3"><!--pnid:8jG7OwU10JjOjw40dQF2Sz-->叁 · 两极与帝国</a>
     <a data-page-node-id="znm8KEsgjzvxByoLRlDDwO" href="#ch4"><!--pnid:jgl9Mud9NhN4XDMgmuDX0C-->肆 · 双线高潮</a>
+    <a href="#sources">原声史料</a>
     <a href="#fun-extras">彩蛋与人间</a>
     <a data-page-node-id="6oIxfPNAYjXQXJYJQjiOzA" href="#summary"><!--pnid:UzuQBBdNMUG16lmGVrJ0rL-->总对照</a>
   </nav>
@@ -766,6 +802,32 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
 </section>
 
 <!--pnid:Ik6GlKkcgsaz6HrPmQoClc--><!-- ============ 总对照 ============ -->
+<!-- ============ 一手原声史料对读 ============ -->
+<section class="sources" id="sources">
+  <div class="src-head">
+    <div class="tag">PRIMARY SOURCES · 原声史料</div>
+    <h3>一手文献对读 · 听见当事人的声音</h3>
+    <p class="sub">制度原声 · 成文法到底该不该公开？</p>
+  </div>
+  <div class="src-grid">
+    <article class="src-card cn">
+      <div class="src-kind">中国 · 左传原文（前536）</div>
+      <h4>子产铸刑书的争论</h4>
+      <blockquote>「昔先王议事以制，不为刑辟，惧民之有争心也……民知有辟，则不忌于上。」—— 叔向<br>「若吾子之言，侨不才，不能及子孙，吾以救世也。」—— 子产复书</blockquote>
+      <div class="src-cite">出处：《左传·昭公六年》（前536年，郑国铸刑鼎）</div>
+      <p class="src-note">晋国大夫叔向认为一旦公布成文法，百姓就会按条文钻空子、不再敬畏贵族；子产平静回信：我管不了那么遥远的子孙，眼下公布法律是为了救世。</p>
+    </article>
+    <article class="src-card wx">
+      <div class="src-kind">希腊 · 雅典政制残篇（约前594）</div>
+      <h4>梭伦的立法誓言</h4>
+      <blockquote>「我手持一面强盾掩护着双方（贵族与平民），不许任何一方不公正地压倒对方；我立下法律，无论贵贱一视同仁，为每个人写下笔直的正义。」</blockquote>
+      <div class="src-cite">出处：梭伦自述诗，引自亚里士多德《雅典政制》第12章</div>
+      <p class="src-note">几乎同一世纪，雅典执政官梭伦废除债务奴役、把法律刻在木板上公之于众——他公开自称自己站在贵族与平民之间当“盾牌”。</p>
+    </article>
+  </div>
+  <div class="src-vs"><b>对读手记：</b>两千五百年前的两段原声恰好对答：叔向担心“民知法而无畏”，子产说“以救世”，梭伦说“无论贵贱一视同仁”。成文法的公开，在东方出于治国急务，在西方成了公民调解的契约。</div>
+</section>
+
 <!-- ============ 彩蛋与人间烟火 ============ -->
 <section class="fun-extras" id="fun-extras">
   <div class="fun-head">

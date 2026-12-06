@@ -332,6 +332,41 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
   .ep-btn.prev,.ep-btn.next,.ep-btn.home{width:100%;justify-self:stretch;align-items:center;text-align:center}
   .ep-spacer{display:none}
 }
+
+/* ============ 一手原声史料对读 ============ */
+.sources{padding-top:58px}
+.src-head{text-align:center;margin-bottom:24px}
+.src-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.src-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.src-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.src-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:14px;padding:22px 24px 18px;
+  display:flex;flex-direction:column;
+}
+.src-card.cn{border-left:3px solid var(--cn)}
+.src-card.wx{border-right:3px solid var(--wx)}
+.src-kind{font-size:11.5px;letter-spacing:.25em;font-weight:700;margin-bottom:8px}
+.src-card.cn .src-kind{color:var(--cn)}
+.src-card.wx .src-kind{color:var(--wx)}
+.src-card h4{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:10px;letter-spacing:.04em}
+.src-card blockquote{
+  font-family:var(--serif);font-size:15.2px;color:#ead9b4;line-height:1.88;
+  border-left:3px solid var(--gold-dim);padding:6px 0 6px 14px;margin:4px 0 12px;
+  background:rgba(201,169,98,.04);border-radius:0 8px 8px 0;
+}
+.src-cite{font-size:12px;color:var(--gold-dim);margin-bottom:10px;letter-spacing:.04em}
+.src-note{font-size:13.3px;color:var(--ink-dim);line-height:1.75;margin-top:auto}
+.src-vs{
+  margin-top:16px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.src-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .src-grid{grid-template-columns:1fr}
+  .src-card{padding:18px 18px 16px}
+}
 </style>
 </head>
 <body data-page-node-id="U02BL1yWVt4CI1AVuAI8W0">
@@ -361,6 +396,7 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
     <a data-page-node-id="h6OBguXyspDeFCBmZhWlLP" href="#ch3"><!--pnid:8o7vthaKSkEUUlm7t8ouvN-->叁 · 信仰与改制</a>
     <a data-page-node-id="PFAnJr9ZCPXfvt6AHMbEZT" href="#ch4"><!--pnid:mtlKgJrEdC8YFiAUR999wC-->肆 · 黄昏的答卷</a>
     <a data-page-node-id="oWIidlEvbFRuGs5sC4w2nX" href="#axial"><!--pnid:YLjK3AFHLlazOBSMEfsPah-->乱世的救赎</a>
+    <a href="#sources">原声史料</a>
     <a href="#fun-extras">彩蛋与人间</a>
     <a data-page-node-id="wo0SJ2JwnGtdUfy3cI9lfl" href="#summary"><!--pnid:8NwbmHZ7IXMDEsaFFBNuAX-->总对照</a>
   </nav>
@@ -811,6 +847,32 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
 </section>
 
 <!--pnid:BLYBhWZQxE1nMkix9CYeJM--><!-- ============ 总对照 ============ -->
+<!-- ============ 一手原声史料对读 ============ -->
+<section class="sources" id="sources">
+  <div class="src-head">
+    <div class="tag">PRIMARY SOURCES · 原声史料</div>
+    <h3>一手文献对读 · 听见当事人的声音</h3>
+    <p class="sub">乱世原声 · 故土乡愁与永恒之城的眼泪</p>
+  </div>
+  <div class="src-grid">
+    <article class="src-card cn">
+      <div class="src-kind">中国 · 东晋求法行记（414年写定）</div>
+      <h4>法显在狮子国见白绢扇落泪</h4>
+      <blockquote>「法显去汉地积年，所与交接悉异域人，山川草木，举目无旧……忽于此玉像边，见商人以晋地一白绢扇供养，不觉凄然，泪下满目。」</blockquote>
+      <div class="src-cite">出处：东晋·法显《佛国记》（约410年旅居斯里兰卡无畏山寺见闻）</div>
+      <p class="src-note">就在北方五胡十六国战乱不休、法显孤身渡海求法之际，他在印度洋岛屿的一座佛殿里突然看见一把来自故国江南的绢扇，60多岁的老僧瞬间崩溃落泪。</p>
+    </article>
+    <article class="src-card wx">
+      <div class="src-kind">罗马 · 教父书信（412年）</div>
+      <h4>圣哲罗姆闻罗马陷落哀叹</h4>
+      <blockquote>「当我写下这些话时，悲咽堵住了我的喉咙——那座曾征服全世界的城市，如今自己却被攻陷了。」</blockquote>
+      <div class="src-cite">出处：圣哲罗姆《致普林奇皮娅信》（第127封，悼念410年西哥特人破城）</div>
+      <p class="src-note">远在伯利恒译经的哲罗姆听到410年罗马破城消息时几乎无法动笔；正是这场大震动，促使奥古斯丁写下《上帝之城》：地上的城会倒塌，信仰的城永不陷落。</p>
+    </article>
+  </div>
+  <div class="src-vs"><b>对读手记：</b>大约就在 410 年前后，法显在斯里兰卡因一把晋地白扇落泪，哲罗姆在伯利恒因罗马破城哽咽——两位各自远离故土的求道者，在古典世界黄昏的同一年写下了最动人的乡愁。</div>
+</section>
+
 <!-- ============ 彩蛋与人间烟火 ============ -->
 <section class="fun-extras" id="fun-extras">
   <div class="fun-head">

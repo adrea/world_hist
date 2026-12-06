@@ -332,6 +332,41 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
   .ep-btn.prev,.ep-btn.next,.ep-btn.home{width:100%;justify-self:stretch;align-items:center;text-align:center}
   .ep-spacer{display:none}
 }
+
+/* ============ 一手原声史料对读 ============ */
+.sources{padding-top:58px}
+.src-head{text-align:center;margin-bottom:24px}
+.src-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.src-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.src-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.src-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:14px;padding:22px 24px 18px;
+  display:flex;flex-direction:column;
+}
+.src-card.cn{border-left:3px solid var(--cn)}
+.src-card.wx{border-right:3px solid var(--wx)}
+.src-kind{font-size:11.5px;letter-spacing:.25em;font-weight:700;margin-bottom:8px}
+.src-card.cn .src-kind{color:var(--cn)}
+.src-card.wx .src-kind{color:var(--wx)}
+.src-card h4{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:10px;letter-spacing:.04em}
+.src-card blockquote{
+  font-family:var(--serif);font-size:15.2px;color:#ead9b4;line-height:1.88;
+  border-left:3px solid var(--gold-dim);padding:6px 0 6px 14px;margin:4px 0 12px;
+  background:rgba(201,169,98,.04);border-radius:0 8px 8px 0;
+}
+.src-cite{font-size:12px;color:var(--gold-dim);margin-bottom:10px;letter-spacing:.04em}
+.src-note{font-size:13.3px;color:var(--ink-dim);line-height:1.75;margin-top:auto}
+.src-vs{
+  margin-top:16px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.src-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .src-grid{grid-template-columns:1fr}
+  .src-card{padding:18px 18px 16px}
+}
 </style>
 </head>
 <body data-page-node-id="XOSgHrJK5pHmG3ZX4ob7oL">
@@ -363,6 +398,7 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
     <a data-page-node-id="TIBoxmJHWMxnolFeOS0MEU" href="#ch3"><!--pnid:q5Wk2QmII56Wtu3FU12qTp-->叁 · 盛世与裂谷</a>
     <a data-page-node-id="3k3J6I3JtUKQJXfuwjhd3T" href="#ch4"><!--pnid:wT7MDNnq2YMNlGD82x6JAK-->肆 · 黎明前的震颤</a>
     <a data-page-node-id="TDlU0o7BwrXihUbpEhINel" href="#axial"><!--pnid:CWvsvaNAt0GJG1T73UhxdR-->盛世的云端</a>
+    <a href="#sources">原声史料</a>
     <a href="#fun-extras">彩蛋与人间</a>
     <a data-page-node-id="qa5yaiTz4c6h0ajy4kMrZW" href="#summary"><!--pnid:XcXOyY6XMx38MLGz9cvpjA-->总对照</a>
   </nav>
@@ -793,6 +829,32 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
 </section>
 
 <!--pnid:Xcuavz3UPAdYP3QnKHoqzZ--><!-- ============ 总对照 ============ -->
+<!-- ============ 一手原声史料对读 ============ -->
+<section class="sources" id="sources">
+  <div class="src-head">
+    <div class="tag">PRIMARY SOURCES · 原声史料</div>
+    <h3>一手文献对读 · 听见当事人的声音</h3>
+    <p class="sub">民间契约原声 · 盛唐婚书与拜占庭农法</p>
+  </div>
+  <div class="src-grid">
+    <article class="src-card cn">
+      <div class="src-kind">中国 · 敦煌藏经洞唐代写本</div>
+      <h4>《放妻书》里最体面的告别</h4>
+      <blockquote>「既以二心不同，难归一意，快会及诸亲，各还本道。愿妻娘子相离之后，重梳婵鬓，美扫娥眉……解怨释结，更莫相憎；一别两宽，各生欢喜。」</blockquote>
+      <div class="src-cite">出处：敦煌莫高窟出土唐代民间协议离婚文书《放妻书》</div>
+      <p class="src-note">不是高头讲章，而是千年前普通夫妻好聚好散的民间契约范本：须由双方亲友与东西邻里共同画押作证，字里行间透着盛唐世俗生活的豁达与对女性再嫁的祝愿。</p>
+    </article>
+    <article class="src-card wx">
+      <div class="src-kind">拜占庭 · 帝国乡村法典（约7—8世纪）</div>
+      <h4>《农工法》保护自由村社耕地</h4>
+      <blockquote>「农夫若未经邻人同意，私自越界耕作或挪动界石，须失去其耕作之所获并受罚；村社共同体对逃散荒废之田地享有优先耕作与纳税之责。」</blockquote>
+      <div class="src-cite">出处：拜占庭《农工法》（Nomos Georgikos）第1—20条要义</div>
+      <p class="src-note">就在阿拉伯大军兵临城下的危机时代，拜占庭正是靠成千上万拥有独立耕地和纳税义务的“自由村社农民”与军区制，硬生生顶住了灭顶之灾。</p>
+    </article>
+  </div>
+  <div class="src-vs"><b>对读手记：</b>敦煌的《放妻书》和拜占庭的《农工法》，分别藏着盛唐与中世纪拜占庭真正的韧性来源：前者证明了基层民事契约的成熟，后者揭示了小农与国家互保的生存密码。</div>
+</section>
+
 <!-- ============ 彩蛋与人间烟火 ============ -->
 <section class="fun-extras" id="fun-extras">
   <div class="fun-head">

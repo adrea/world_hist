@@ -332,6 +332,41 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
   .ep-btn.prev,.ep-btn.next,.ep-btn.home{width:100%;justify-self:stretch;align-items:center;text-align:center}
   .ep-spacer{display:none}
 }
+
+/* ============ 一手原声史料对读 ============ */
+.sources{padding-top:58px}
+.src-head{text-align:center;margin-bottom:24px}
+.src-head .tag{font-size:12px;letter-spacing:.38em;color:var(--gold-dim);text-transform:uppercase}
+.src-head h3{font-family:var(--serif);font-size:28px;color:var(--gold);margin-top:8px;letter-spacing:.1em}
+.src-head .sub{color:var(--ink-dim);font-size:14px;margin-top:8px}
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.src-card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:14px;padding:22px 24px 18px;
+  display:flex;flex-direction:column;
+}
+.src-card.cn{border-left:3px solid var(--cn)}
+.src-card.wx{border-right:3px solid var(--wx)}
+.src-kind{font-size:11.5px;letter-spacing:.25em;font-weight:700;margin-bottom:8px}
+.src-card.cn .src-kind{color:var(--cn)}
+.src-card.wx .src-kind{color:var(--wx)}
+.src-card h4{font-family:var(--serif);font-size:18px;color:#f0e6cf;margin-bottom:10px;letter-spacing:.04em}
+.src-card blockquote{
+  font-family:var(--serif);font-size:15.2px;color:#ead9b4;line-height:1.88;
+  border-left:3px solid var(--gold-dim);padding:6px 0 6px 14px;margin:4px 0 12px;
+  background:rgba(201,169,98,.04);border-radius:0 8px 8px 0;
+}
+.src-cite{font-size:12px;color:var(--gold-dim);margin-bottom:10px;letter-spacing:.04em}
+.src-note{font-size:13.3px;color:var(--ink-dim);line-height:1.75;margin-top:auto}
+.src-vs{
+  margin-top:16px;background:rgba(201,169,98,.06);border:1px dashed rgba(201,169,98,.4);
+  border-radius:10px;padding:12px 16px;font-size:13.5px;color:#cdbf9e;line-height:1.8;
+}
+.src-vs b{color:var(--gold)}
+@media (max-width:860px){
+  .src-grid{grid-template-columns:1fr}
+  .src-card{padding:18px 18px 16px}
+}
 </style>
 </head>
 <body data-page-node-id="GpxBT4oyZh4W06UMfXSL80">
@@ -359,6 +394,7 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
     <a data-page-node-id="TpfCm64mUfmsFYeg7jr3Q1" href="#ch3"><!--pnid:ttbkP5sLtTq4KN2U5eiARz-->叁 · 转折与独裁</a>
     <a data-page-node-id="QTFgZ0ELMyigJFmYXmCYN6" href="#ch4"><!--pnid:Z0IItVvZM6lE67y84u0Ljb-->肆 · 双峰并立</a>
     <a data-page-node-id="KJ9j1gfF8mc08XUPekf5Na" href="#axial"><!--pnid:GAve4cJIFQNHnqWNSnINWY-->思想云端</a>
+    <a href="#sources">原声史料</a>
     <a href="#fun-extras">彩蛋与人间</a>
     <a data-page-node-id="HCVg7OHOwu55lXWrbZq1AX" href="#summary"><!--pnid:3EvJvr5W7Mw2lwAJACMhLl-->总对照</a>
   </nav>
@@ -849,6 +885,32 @@ footer p{font-size:12.5px;color:var(--ink-faint);max-width:780px;margin:10px aut
 </section>
 
 <!--pnid:PVwA6gLvgvIg6inMZvcA7i--><!-- ============ 总对照 ============ -->
+<!-- ============ 一手原声史料对读 ============ -->
+<section class="sources" id="sources">
+  <div class="src-head">
+    <div class="tag">PRIMARY SOURCES · 原声史料</div>
+    <h3>一手文献对读 · 听见当事人的声音</h3>
+    <p class="sub">经济与边塞原声 · 丝路账单与戍卒日常</p>
+  </div>
+  <div class="src-grid">
+    <article class="src-card cn">
+      <div class="src-kind">中国 · 居延汉简实物（前1—公元1世纪）</div>
+      <h4>边塞小吏的讨债状与病假公文</h4>
+      <blockquote>「建武三年十二月，候粟君责客民寇恩：恩为粟君载鱼五千头……」「隧长党病书如牒，敢言之。」</blockquote>
+      <div class="src-cite">出处：甘肃居延出土汉简《建武三年侯粟君所责寇恩事》及《居延新简》</div>
+      <p class="src-note">没有宏大口号，只有实打实的民事债务契约诉讼、燧长请病假还要扣口粮扣工钱的逐级呈报文书——汉帝国边疆就是靠这样细密的文书账本运转起来的。</p>
+    </article>
+    <article class="src-card wx">
+      <div class="src-kind">罗马 · 自然史原文（约77年）</div>
+      <h4>老普林尼抱怨东方丝绸账单</h4>
+      <blockquote>「以最低估算，印度、赛里斯（中国）与阿拉伯半岛每年从我们帝国吸走一亿塞斯特斯——这就是我们的奢侈与妇人所耗费的代价。」</blockquote>
+      <div class="src-cite">出处：老普林尼《自然史》（Naturalis Historia）卷12第41节</div>
+      <p class="src-note">而在同年被火山掩埋的庞贝酒馆墙上，罗马普通人写下的涂鸦却是：「旅馆老板，你往葡萄酒里兑了水，自己喝好酒却卖给我们劣酒！」</p>
+    </article>
+  </div>
+  <div class="src-vs"><b>对读手记：</b>居延汉简记录了东方帝国毛细血管里的账目与考勤，老普林尼算出了西方帝国为东方丝绸支付的黄金逆差——两千年前两大帝国尚未正式建交，账本与税单却早已连在一起。</div>
+</section>
+
 <!-- ============ 彩蛋与人间烟火 ============ -->
 <section class="fun-extras" id="fun-extras">
   <div class="fun-head">
